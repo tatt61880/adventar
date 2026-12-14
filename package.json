@@ -1,0 +1,7 @@
+{
+  "name": "adventar",
+  "private": true,
+  "devDependencies": {
+    "highlight.js": "11.12.0"
+  }
+}

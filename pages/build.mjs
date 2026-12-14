@@ -3,6 +3,11 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } fro
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import hljs from 'highlight.js/lib/core';
+import javascript from 'highlight.js/lib/languages/javascript';
+
+hljs.registerLanguage('javascript', javascript);
+
 const root = fileURLToPath(new URL('../', import.meta.url));
 const site = 'https://tatt61880.github.io/adventar/';
 const read = (path) => readFileSync(join(root, path), 'utf8').replaceAll('\r\n', '\n');
@@ -105,7 +110,7 @@ function listing({ dir, year, theme, label, files, url }) {
         const isCode = name.endsWith('.kn');
         const file = (isCode ? 'src/' : 'output_txt/') + name;
         if (isCode) source = dir + '/' + file;
-        return block('../' + file, isCode ? name : '出力結果', read(dir + '/' + file), isCode);
+        return block('../' + file, isCode ? name : '出力結果', read(dir + '/' + file), isCode ? 'kuin' : '');
       });
     const title = titles.get(source ?? path);
     if (!title || /###\w+\.kn(?:\.\w+)?###/.test(body)) throw new Error(`${path} の題名または埋め込みを確認してください`);
@@ -127,9 +132,10 @@ function listing({ dir, year, theme, label, files, url }) {
   return links.join('\n');
 }
 
-function block(href, label, text, code = false) {
-  const value = text ? escape(text) : '（空のファイル）';
-  return `<div class="listing"><a href="${href}" download>${label} ↓</a><pre><code${code && text ? ' class="kuin"' : ''}>${value}</code></pre></div>`;
+function block(href, label, text, language = '') {
+  let value = text ? escape(text) : '（空のファイル）';
+  if (language === 'javascript') value = hljs.highlight(text, { language }).value;
+  return `<div class="listing"><a href="${href}" download>${label} ↓</a><pre><code${language && text ? ` class="${language}"` : ''}>${value}</code></pre></div>`;
 }
 
 // 公開する素材だけをコピーし、PHPや記事の断片は含めない。
@@ -158,4 +164,4 @@ page('', 'アドベントカレンダー', `
 page('2016/1213/src', '素数判定ドリルのソースコード', `
     <a href="../15/">← 素数判定ドリルに戻る</a>
     <h1>素数判定ドリル</h1>
-    ${block('./isPrimeDrill.js', 'isPrimeDrill.js', read(drill))}`);
+    ${block('./isPrimeDrill.js', 'isPrimeDrill.js', read(drill), 'javascript')}`);
