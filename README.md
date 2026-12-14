@@ -33,7 +33,7 @@
 | 21 | [回文判定](2016/kuin/src/palindrome.kn) · [出力](2016/kuin/output_txt/palindrome.kn.txt) | [フィボナッチ数](2017/kuin/src/fibonacci.kn) · [出力](2017/kuin/output_txt/fibonacci.kn.txt) |
 | 22 | [Befunge](2016/kuin/src/befunge.kn) · [出力](2016/kuin/output_txt/befunge.kn.txt) | [サイトスワップの判定](2017/kuin/src/jugglable.kn) · [出力](2017/kuin/output_txt/jugglable.kn.txt) |
 | 23 | [ライフゲーム](2016/kuin/src/lifegame.kn) · [画像](2016/kuin/output_images/lifegame.kn.png) | [素数](2017/kuin/src/prime.kn) · [出力](2017/kuin/output_txt/prime.kn.txt) |
-| 24 | [ハート](2016/kuin/src/heart.kn) · [出力](2016/kuin/output_txt/heart.kn.txt) | [素因数分解](2017/kuin/src/prime_factorization.kn) · [出力](2017/kuin/output_txt/prime_factorization.kn.txt) |
+| 24 | [❤️](2016/kuin/src/heart.kn) · [出力](2016/kuin/output_txt/heart.kn.txt) | [素因数分解](2017/kuin/src/prime_factorization.kn) · [出力](2017/kuin/output_txt/prime_factorization.kn.txt) |
 | 25 | [空のファイルでHello, world!](2016/kuin/src/hello_world.kn) · [出力](2016/kuin/output_txt/hello_world.kn.txt) | [羊を数える](2017/kuin/src/jingisukan.kn) · [出力](2017/kuin/output_txt/jingisukan.kn.txt) |
 
 ## ほかのアドベントカレンダー
