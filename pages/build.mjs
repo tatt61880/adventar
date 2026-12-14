@@ -42,6 +42,10 @@ for (const [, title, path] of read('README.md').matchAll(/\[([^\]\n]+)\]\((\d{4}
   if (!titles.has(path)) titles.set(path, title);
 }
 
+function newTab(url, label, me = false) {
+  return `<a href="${url}" target="_blank" rel="${me ? 'me ' : ''}noopener noreferrer">${label}<svg role="img" aria-label="（別タブで開く）" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3H2v11h11V9M6 10l8-8M8 2h6v6"/></svg></a>`;
+}
+
 function page(path, title, content, { image = icon, code = false } = {}) {
   const base = path ? path.split('/').map(() => '..').join('/') : '.';
   const url = site + (path ? path + '/' : '');
@@ -85,11 +89,12 @@ function calendarInfo(dir) {
   const url = files.includes('adventar_id.dat')
     ? `https://adventar.org/calendars/${read(dir + '/adventar_id.dat').trim()}`
     : null;
-  return { dir, year, theme, label, files, url };
+  const id = (dir === '2016/1213' ? 'prime' : dir.split('/')[1]) + '-' + year;
+  const heading = url ? newTab(url, label) : label;
+  return { dir, id, year, theme, label, files, heading };
 }
 
-function listing({ dir, year, theme, label, files, url }) {
-  const calendar = url ? `<a href="${url}">${label}</a>` : label;
+function listing({ dir, id, theme, label, files, heading }) {
   const days = files.filter((s) => /^day\d+$/.test(s)).map((s) => Number(s.slice(3))).sort((a, b) => a - b);
   if (theme === 'Kuin' && (days.length !== 25 || days.some((day, i) => day !== i + 1))) {
     throw new Error(`${dir} の記事が不足しています`);
@@ -116,20 +121,20 @@ function listing({ dir, year, theme, label, files, url }) {
     if (!title || /###\w+\.kn(?:\.\w+)?###/.test(body)) throw new Error(`${path} の題名または埋め込みを確認してください`);
     const nav = `<nav aria-label="記事の移動">
       ${days.includes(day - 1) ? `<a rel="prev" href="../${day - 1}/">← 前の日</a>` : '<span></span>'}
-      <a href="../../../#${theme === 'Kuin' ? 'kuin-' + year : 'other'}">目次</a>
+      <a href="../../../#${id}">目次</a>
       ${days.includes(day + 1) ? `<a rel="next" href="../${day + 1}/">次の日 →</a>` : '<span></span>'}
     </nav>`;
     page(path, `${title}｜${label}・${day}日目`, `
     ${nav}
     <article>
-      <div class="date">${calendar} · ${day}日目</div>
+      <div class="date">${heading} · ${day}日目</div>
       <h1>${escape(title)}</h1>
       ${body}
     </article>
     ${nav}`, { image, code: Boolean(source) });
-    return `<li><a href="${path}/"><span>${theme === 'Kuin' ? String(day).padStart(2, '0') : theme}</span>${escape(title)}</a></li>`;
+    return `<li value="${day}"><a href="${path}/"><span>${String(day).padStart(2, '0')}</span>${escape(title)}</a></li>`;
   });
-  return links.join('\n');
+  return `<section id="${id}"><h2${id === 'prime-2016' ? ' id="other"' : ''}>${heading}</h2><ol>${links.join('\n')}</ol></section>`;
 }
 
 function block(href, label, text, language = '') {
@@ -148,19 +153,11 @@ for (const dir of calendars) {
   }
 }
 const info = calendars.map(calendarInfo);
-const [first, second, ...others] = info.map(listing);
-const adventarLinks = info.filter(({ url }) => url).map(({ theme, url }) =>
-  `<a href="${url}">${theme}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3H2v11h11V9M6 10l8-8M8 2h6v6"/></svg></a>`
-);
+const jumps = info.map(({ id, theme, year }) => `<a href="#${id}">${theme} ${year}</a>`);
 page('', 'アドベントカレンダー', `
-    <h1>Kuin Advent Calendar</h1>
-    <div class="jump"><a href="#kuin-2016">2016年</a><a href="#kuin-2017">2017年</a><a href="#other">その他</a></div>
-    <div class="years">
-      <section id="kuin-2016"><h2>2016</h2><ol>${first}</ol></section>
-      <section id="kuin-2017"><h2>2017</h2><ol>${second}</ol></section>
-    </div>
-    <section id="other"><h2>その他のカレンダー（2016年）</h2><ul>${others.join('\n')}</ul></section>
-    <aside class="adventar"><h2>Adventar（2016年）</h2>${adventarLinks.join('')}</aside>`);
+    <h1>アドベントカレンダー</h1>
+    <div class="jump">${jumps.join('')}</div>
+    <div class="calendars">${info.map(listing).join('\n')}</div>`);
 page('2016/1213/src', '素数判定ドリルのソースコード', `
     <a href="../15/">← 素数判定ドリルに戻る</a>
     <h1>素数判定ドリル</h1>
