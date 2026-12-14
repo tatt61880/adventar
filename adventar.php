@@ -22,14 +22,14 @@ EOD;
 // URLを解析します。
 $current_dir = "adventar";
 $base_name = (empty($_SERVER["HTTPS"]) ? "http://" : "https://") . $_SERVER["HTTP_HOST"] . "/" . $current_dir;
-$url = (empty($_SERVER["HTTPS"]) ? "http://" : "https://") . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"];
 
-$REQUEST_URI = $_SERVER["REQUEST_URI"];  // 例:/adventar/2016/kuin/1/
-preg_match("/^\/$current_dir\/(\d+)\/([^\/]+)\/(\d+)\/((?:preview)?)$/", $REQUEST_URI, $match);
+$path = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);  // 例:/adventar/2016/kuin/1/
+preg_match("/^\/$current_dir\/(\d+)\/([^\/]+)\/(\d+)\/((?:preview)?)$/", $path, $match);
 if(count($match) != 5){
   ShowErrorMessage("不正なURLです。");
   return;
 }
+$url = htmlspecialchars((empty($_SERVER["HTTPS"]) ? "http://" : "https://") . $_SERVER["HTTP_HOST"] . $path, ENT_QUOTES, "UTF-8");
 $year = $match[1];
 $dir = $match[2];
 $day = $match[3];
