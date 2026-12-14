@@ -74,7 +74,23 @@ function page(path, title, content, { image = icon, code = false } = {}) {
     <a href="https://tatt61880.github.io/">Tatt の作品一覧</a>
   </div></header>
   <main>${content}</main>
-  <footer>Tatt（たっと） · <a href="https://github.com/tatt61880/adventar">GitHub</a> · <a href="https://x.com/tatt61880">X</a></footer>
+  <footer>
+    <h2>このページの作者</h2>
+    <div class="profile">
+      <img src="${base}/${icon}" width="64" height="64" alt="">
+      <div>
+        <strong>Tatt（たっと）</strong>
+        <dl>
+          <dt>X / Twitter:</dt>
+          <dd>${newTab('https://twitter.com/tatt61880', '@tatt61880', true)}</dd>
+          <dt>GitHub:</dt>
+          <dd>${newTab('https://github.com/tatt61880', 'tatt61880', true)}
+            ${newTab('https://github.com/tatt61880/adventar', 'tatt61880/adventar')}
+            ${newTab('https://tatt61880.github.io/', 'Pagesトップ')}</dd>
+        </dl>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
 `;
