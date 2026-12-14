@@ -46,6 +46,7 @@ var countTotal = 0; // 回答数
 var count_corret = 0; // 正答数
 function onButtonClick_Judge(event, isYes){
   event.preventDefault();
+  if(targetNum === undefined) return;
 
   var isCorrect = isYes == isPrime(targetNum);
   var result = (isCorrect ? '○' : '×') + ': ';
@@ -81,11 +82,13 @@ function updateText(){
   spanTargetNum.innerHTML = "「" + targetNum + "」は、<br>";
 }
 
-window.addEventListener('load', function(){
+document.addEventListener('DOMContentLoaded', function(){
   spanTargetNum = document.getElementById('spanTargetNum');
   textareaResults = document.getElementById("textareaResults");
   textareaResults.value = "";
   spanResults = document.getElementById("spanResults");
   targetNum = 1213;
   updateText();
+  document.getElementById('Button_YES').disabled = false;
+  document.getElementById('Button_NO').disabled = false;
 });
