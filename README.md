@@ -2,6 +2,8 @@
 
 2016年と2017年のアドベントカレンダーに寄稿した記事とプログラムです。
 
+[記事の目次](https://tatt61880.github.io/adventar/)
+
 ## Kuin Advent Calendar
 
 作品名からソースコードを、「出力」「画像」から実行結果を開けます。
@@ -36,10 +38,23 @@
 
 ## ほかのアドベントカレンダー
 
-- 素数大富豪 2016年（15日目）　[素数判定ドリル](2016/1213/day15/index.html) · [JavaScript](2016/1213/src/isPrimeDrill.js)
-- Tekka 2016年（18日目）　[Tekkaでの活動と進捗忘年会](2016/tekka/day18/index.html)
+- 素数大富豪 2016年（15日目）　[素数判定ドリル](https://tatt61880.github.io/adventar/2016/1213/15/) · [JavaScript](2016/1213/src/isPrimeDrill.js)
+- Tekka 2016年（18日目）　[Tekkaでの活動と進捗忘年会](https://tatt61880.github.io/adventar/2016/tekka/18/)
 
-## 記事の表示
+## 記事の生成と公開
 
-各日の `index.html` には記事の本文だけが入っています。
-例えば [Kuin 2016年の1日目](2016/kuin/day1/index.html) を表示するとき、[adventar.php](adventar.php) が本文中の `###hello.kn###` を [hello.kn](2016/kuin/src/hello.kn) の内容に置き換えます。
+`main` へのプッシュ時に GitHub Actions で静的 HTML を生成し、内部リンクを確認してから `dist/` の内容を GitHub Pages に公開します。
+
+手元で確認するには Node.js 24 で次のコマンドを実行します。追加パッケージは不要です。
+
+```
+node pages/build.mjs
+node pages/check.mjs
+```
+
+`dist/` をローカルの Web サーバーで配信してください。例えば Python 3 があれば `python -m http.server 8000 --directory dist` で [目次](http://localhost:8000/) を開けます。
+
+Kuin の作品名には上の表のリンク名を使います。[2016年の1日目の原稿](2016/kuin/day1/index.html) なら、本文の `###hello.kn###` に [hello.kn](2016/kuin/src/hello.kn) の内容を埋め込み、`dist/2016/kuin/1/index.html` を生成します。
+コードの色付けには [kuin-web](https://github.com/tatt61880/kuin-web) の Ace を使います。読み込めない場合もコードは表示されます。
+
+旧サイト用の [adventar.php](adventar.php) は GitHub Pages では使いません。
