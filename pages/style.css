@@ -139,12 +139,42 @@ article:has(.essay) { max-width: 46rem; }
 .intro p { margin: 0; }
 .drill { text-align: center; }
 .answers { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: .6rem 0; font-size: clamp(.85rem, 4.15vw, 1rem); }
-#spanTargetNum { font-weight: bold; font-size: 1.4rem; }
-.large_button { color: #15385f; cursor: pointer; touch-action: manipulation; }
-.large_button:active { transform: translateY(1px); }
-#spanResults { display: block; }
-#splitResults { width: 1.1rem; height: 1.1rem; vertical-align: middle; cursor: pointer; }
-#splitResults + label { display: inline-block; padding-block: .4rem; cursor: pointer; }
+#span-target-num { font-weight: bold; font-size: 1.4rem; }
+.answers button {
+  min-height: 48px;
+  padding: 0 10px;
+  border-radius: 24px;
+  background: #def;
+  color: #15385f;
+  font-size: 130%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.answers button:active { transform: translateY(1px); }
+#span-results { display: block; }
+.logs {
+  display: grid;
+  grid-template-columns: 3fr 5fr 5fr;
+  max-width: 100%;
+  margin-top: .5rem;
+  row-gap: .6rem;
+}
+.logs > input { position: absolute; clip-path: inset(50%); }
+.logs > label {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  font-size: clamp(.82rem, 4vw, 1rem);
+  border: 1px solid #b0cbe8;
+  background: #f3f8ff;
+  color: #245d9b;
+  cursor: pointer;
+}
+.logs > label:first-of-type { border-radius: .6rem 0 0 .6rem; }
+.logs > label:last-of-type { border-radius: 0 .6rem .6rem 0; }
+.logs > input:checked + label { background: #245d9b; color: white; border-color: #245d9b; }
+.logs > input:focus-visible + label { outline: 3px solid #b84c18; outline-offset: 2px; z-index: 1; }
+.logs > textarea, .split-results { grid-column: 1 / -1; min-width: 0; }
 .drill textarea {
   display: block;
   width: 100%;
@@ -155,8 +185,9 @@ article:has(.essay) { max-width: 46rem; }
 }
 .split-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .75rem; }
 .split-results label { min-width: 0; text-align: left; font-weight: bold; }
-#splitResults:not(:checked) ~ .split-results,
-#splitResults:checked ~ #textareaResults { display: none; }
+#by-time:not(:checked) ~ #textarea-results,
+#by-answer:not(:checked) ~ .answer-logs,
+#by-number:not(:checked) ~ .number-logs { display: none; }
 footer { margin-block: 2rem; border-top: 1px solid #c6d8ed; }
 footer h2 { font-size: 1.15rem; margin: 1.25rem 0 .8rem; }
 .profile { display: flex; align-items: center; gap: 1.25rem; }

@@ -14,20 +14,30 @@
 <!--
 <p>※Firefoxで動作確認を行いました。動作しないブラウザがあるかもしれません。</p>
 -->
-<script src="../src/isPrimeDrill.js"></script>
+<script defer src="../src/isPrimeDrill.js"></script>
 <div class="drill">
-<span id="spanTargetNum">初期化中…（※このメッセージが5秒以上表示されている場合は、JavaScriptが機能していない可能性があります。また、IE8以下には対応していません。）<br></span>
+<span id="span-target-num">初期化中…（※このメッセージが5秒以上表示されている場合は、JavaScriptが機能していない可能性があります。また、IE8以下には対応していません。）<br></span>
 <div class="answers">
-<input type="button" class="large_button" style="background-color:#DEF; height:48px; border-radius:24px; padding:0px 10px 0px 10px; font-size:130%;" value="素数である" disabled id="Button_YES" onclick="onButtonClick_Judge(event, true)">
-<input type="button" class="large_button" style="background-color:#DEF; height:48px; border-radius:24px; padding:0px 10px 0px 10px; font-size:130%;" value="素数ではない" disabled id="Button_NO" onclick="onButtonClick_Judge(event, false)">
+<button type="button" id="button-yes" disabled>素数である</button>
+<button type="button" id="button-no" disabled>素数ではない</button>
 </div>
-<span id="spanResults"></span>
-<input type="checkbox" id="splitResults">
-<label for="splitResults">正解と不正解を分けて表示</label>
-<textarea id="textareaResults" aria-label="回答履歴" rows="5" readonly></textarea>
-<div class="split-results">
-  <label>不正解<textarea id="incorrectResults" rows="5" readonly></textarea></label>
-  <label>正解<textarea id="correctResults" rows="5" readonly></textarea></label>
+<span id="span-results"></span>
+<div class="logs" role="group" aria-label="回答履歴の表示方法">
+  <input type="radio" name="log-mode" id="by-time" checked>
+  <label for="by-time">時系列</label>
+  <input type="radio" name="log-mode" id="by-answer">
+  <label for="by-answer">正解・不正解</label>
+  <input type="radio" name="log-mode" id="by-number">
+  <label for="by-number">素数・合成数</label>
+  <textarea id="textarea-results" aria-label="回答履歴" rows="5" readonly></textarea>
+  <div class="split-results answer-logs">
+    <label>不正解<textarea id="incorrect-results" rows="5" readonly></textarea></label>
+    <label>正解<textarea id="correct-results" rows="5" readonly></textarea></label>
+  </div>
+  <div class="split-results number-logs">
+    <label>素数<textarea id="prime-results" rows="5" readonly></textarea></label>
+    <label>合成数<textarea id="composite-results" rows="5" readonly></textarea></label>
+  </div>
 </div>
 </div>
 
