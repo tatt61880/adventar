@@ -105,7 +105,21 @@ hr { border: 0; border-top: 1px solid #d6e2ef; margin: 1.2rem 0; }
 .listing { margin: 1.25rem 0 0; border: 1px solid #d2dfed; border-radius: .6rem; overflow: hidden; }
 .listing > a { display: block; padding: .45rem .9rem; background: #eaf3ff; font: 600 .95rem/1.8 monospace; }
 pre { margin: 0; padding: .9rem; background: #fafbfe; overflow: auto; tab-size: 4; font: 1rem/1.5 monospace; }
-.javascript { color: #24364b; }
+pre:has(.line-numbers) { display: flex; padding: 0; }
+.line-numbers {
+  position: sticky;
+  left: 0;
+  flex: none;
+  padding: .9rem .65rem;
+  text-align: right;
+  color: #526780;
+  background: #eaf1fa;
+  border-right: 1px solid #d2dfed;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.line-numbers::before { content: attr(data-lines); }
+.javascript { flex: none; padding: .9rem; font: inherit; color: #24364b; }
 .hljs-keyword, .hljs-literal { color: #8a246c; }
 .hljs-title, .hljs-built_in { color: #6041a6; }
 .hljs-number { color: #155baa; }

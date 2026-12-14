@@ -155,8 +155,13 @@ function listing({ dir, id, theme, label, files, heading }) {
 
 function block(href, label, text, language = '') {
   let value = text ? escape(text) : '（空のファイル）';
-  if (language === 'javascript') value = hljs.highlight(text, { language }).value;
-  return `<div class="listing"><a href="${href}" download>${label} ↓</a><pre><code${language && text ? ` class="${language}"` : ''}>${value}</code></pre></div>`;
+  let gutter = '';
+  if (language === 'javascript') {
+    value = hljs.highlight(text, { language }).value;
+    const numbers = text.replace(/\n$/, '').split('\n').map((_, i) => i + 1);
+    gutter = `<span class="line-numbers" aria-hidden="true" data-lines="${numbers.join('&#10;')}"></span>`;
+  }
+  return `<div class="listing"><a href="${href}" download>${label} ↓</a><pre>${gutter}<code${language && text ? ` class="${language}"` : ''}>${value}</code></pre></div>`;
 }
 
 // 公開する素材だけをコピーし、PHPや記事の断片は含めない。
