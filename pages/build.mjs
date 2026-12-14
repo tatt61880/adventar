@@ -62,7 +62,7 @@ function page(path, title, content, { image = icon, code = false } = {}) {
 <body>
   <header><div class="bar">
     <a href="${base}/"><img src="${base}/${icon}" width="44" height="44" alt="">Advent Calendar</a>
-    <a href="https://tatt61880.github.io/">Tatt のホーム</a>
+    <a href="https://tatt61880.github.io/">Tatt の作品一覧</a>
   </div></header>
   <main>${content}</main>
   <footer>Tatt（たっと） · <a href="https://github.com/tatt61880/adventar">GitHub</a> · <a href="https://x.com/tatt61880">X</a></footer>
