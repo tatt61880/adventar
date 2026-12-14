@@ -111,6 +111,20 @@ pre { margin: 0; padding: .9rem; background: #fafbfe; overflow: auto; tab-size: 
 .hljs-number { color: #155baa; }
 .hljs-string, .hljs-regexp { color: #076449; }
 .hljs-comment { color: #58697c; }
+/* 素数大富豪・Tekka の読み物 */
+article:has(.essay) { max-width: 46rem; }
+.essay .phrase { display: inline-block; }
+.essay { line-height: 1.9; line-break: strict; }
+.essay h2, .essay h3 { margin: 1.8em 0 .75em; text-wrap: balance; }
+.essay p { margin-block: 1em; }
+.essay ul { padding-left: 1.5em; }
+.essay li + li { margin-top: .4em; }
+.essay hr { margin-block: 1.8em; }
+.intro { display: flex; align-items: center; gap: 1em; }
+.intro img { width: clamp(3rem, 12vw, 5rem); image-rendering: pixelated; }
+.intro p { margin: 0; }
+.drill { text-align: center; }
+.answers { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: .6rem 0; font-size: clamp(.85rem, 4.15vw, 1rem); }
 #spanTargetNum { font-weight: bold; font-size: 1.4rem; }
 .large_button { color: #15385f; cursor: pointer; touch-action: manipulation; }
 .large_button:active { transform: translateY(1px); }
