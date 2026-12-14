@@ -72,14 +72,19 @@ function page(path, title, content, { image = icon, code = false } = {}) {
   writeFileSync(output(posix.join(path, 'index.html')), html);
 }
 
-function listing(dir) {
+function calendarInfo(dir) {
   const [year] = dir.split('/');
   const theme = read(dir + '/theme.dat').trim();
   const label = `${theme} Advent Calendar ${year}`;
   const files = readdirSync(join(root, dir));
-  const calendar = files.includes('adventar_id.dat')
-    ? `<a href="https://adventar.org/calendars/${read(dir + '/adventar_id.dat').trim()}">${label}</a>`
-    : label;
+  const url = files.includes('adventar_id.dat')
+    ? `https://adventar.org/calendars/${read(dir + '/adventar_id.dat').trim()}`
+    : null;
+  return { dir, year, theme, label, files, url };
+}
+
+function listing({ dir, year, theme, label, files, url }) {
+  const calendar = url ? `<a href="${url}">${label}</a>` : label;
   const days = files.filter((s) => /^day\d+$/.test(s)).map((s) => Number(s.slice(3))).sort((a, b) => a - b);
   if (theme === 'Kuin' && (days.length !== 25 || days.some((day, i) => day !== i + 1))) {
     throw new Error(`${dir} の記事が不足しています`);
@@ -136,7 +141,11 @@ for (const dir of calendars) {
     }
   }
 }
-const [first, second, ...others] = calendars.map(listing);
+const info = calendars.map(calendarInfo);
+const [first, second, ...others] = info.map(listing);
+const adventarLinks = info.filter(({ url }) => url).map(({ theme, url }) =>
+  `<a href="${url}">${theme}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3H2v11h11V9M6 10l8-8M8 2h6v6"/></svg></a>`
+);
 page('', 'アドベントカレンダー', `
     <h1>Kuin Advent Calendar</h1>
     <div class="jump"><a href="#kuin-2016">2016年</a><a href="#kuin-2017">2017年</a><a href="#other">その他</a></div>
@@ -144,7 +153,8 @@ page('', 'アドベントカレンダー', `
       <section id="kuin-2016"><h2>2016</h2><ol>${first}</ol></section>
       <section id="kuin-2017"><h2>2017</h2><ol>${second}</ol></section>
     </div>
-    <section id="other"><h2>その他のカレンダー（2016年）</h2><ul>${others.join('\n')}</ul></section>`);
+    <section id="other"><h2>その他のカレンダー（2016年）</h2><ul>${others.join('\n')}</ul></section>
+    <aside class="adventar"><h2>Adventar（2016年）</h2>${adventarLinks.join('')}</aside>`);
 page('2016/1213/src', '素数判定ドリルのソースコード', `
     <a href="../15/">← 素数判定ドリルに戻る</a>
     <h1>素数判定ドリル</h1>
