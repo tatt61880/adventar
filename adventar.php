@@ -8,7 +8,7 @@ function ShowErrorMessage($message)
 <meta charset="UTF-8">
 
 <title>Error</title>
-<link rel="stylesheet" href="http://tatt.ch/style.css">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div id="container">
@@ -188,7 +188,7 @@ EOD;
   print <<< EOD
 
 <title>$title</title>
-<link rel="stylesheet" href="http://tatt.ch/style.css">
+<link rel="stylesheet" href="/style.css">
 <style>
     hr {border-top: 2px solid #B0D4E5;}
 </style>

@@ -6,12 +6,12 @@ print <<< EOD
 <meta charset="UTF-8">
 
 <title>isPrimeDrill</title>
-<link rel="stylesheet" href="http://tatt.ch/style.css">
+<link rel="stylesheet" href="/style.css">
 <style>
 	hr {border-top: 2px solid #B0D4E5;}
 </style>
-<link rel="stylesheet" href="http://tatt.ch/kuin/prettify/prettify.css" type="text/css">
-<script type="text/javascript" src="http://tatt.ch/kuin/prettify/prettify.js"></script>
+<link rel="stylesheet" href="/kuin/prettify/prettify.css" type="text/css">
+<script type="text/javascript" src="/kuin/prettify/prettify.js"></script>
 <script type="text/javascript">
 	// <![CDATA[
 	(function(){
