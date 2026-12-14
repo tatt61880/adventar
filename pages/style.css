@@ -128,7 +128,21 @@ article:has(.essay) { max-width: 46rem; }
 #spanTargetNum { font-weight: bold; font-size: 1.4rem; }
 .large_button { color: #15385f; cursor: pointer; touch-action: manipulation; }
 .large_button:active { transform: translateY(1px); }
-#textareaResults { font-size: 1rem; }
+#spanResults { display: block; }
+#splitResults { width: 1.1rem; height: 1.1rem; vertical-align: middle; cursor: pointer; }
+#splitResults + label { display: inline-block; padding-block: .4rem; cursor: pointer; }
+.drill textarea {
+  display: block;
+  width: 100%;
+  padding: .4rem;
+  border: 1px solid #b0d4e5;
+  font-size: 1rem;
+  resize: vertical;
+}
+.split-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .75rem; }
+.split-results label { min-width: 0; text-align: left; font-weight: bold; }
+#splitResults:not(:checked) ~ .split-results,
+#splitResults:checked ~ #textareaResults { display: none; }
 footer { margin-block: 2rem; border-top: 1px solid #c6d8ed; }
 footer h2 { font-size: 1.15rem; margin: 1.25rem 0 .8rem; }
 .profile { display: flex; align-items: center; gap: 1.25rem; }

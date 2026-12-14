@@ -59,15 +59,17 @@ function onButtonClick_Judge(event, isYes) {
     result += targetNum + ' = ' + primeFactorizationNotation(targetNum) + '\n';
   }
   updateNum();
-  updateResult(result);
+  updateResult(result, isCorrect);
 }
 
 var spanTargetNum;
-var textareaResults;
 var spanResults;
 
-function updateResult(result) {
-  textareaResults.value = result + textareaResults.value;
+function updateResult(result, isCorrect) {
+  var group = document.getElementById(isCorrect ? 'correctResults' : 'incorrectResults');
+  var all = document.getElementById('textareaResults');
+  all.value = result + all.value;
+  group.value = result + group.value;
   spanResults.innerHTML =
     '正答数/回答数 = ' + count_corret + '/' + countTotal + ' = ' + Math.round(((100 * count_corret) / countTotal) * 100) / 100 + '%';
 }
@@ -88,8 +90,7 @@ function updateText() {
 
 document.addEventListener('DOMContentLoaded', function () {
   spanTargetNum = document.getElementById('spanTargetNum');
-  textareaResults = document.getElementById('textareaResults');
-  textareaResults.value = '';
+  for (var log of document.querySelectorAll('.drill textarea')) log.value = '';
   spanResults = document.getElementById('spanResults');
   targetNum = 1213;
   updateText();

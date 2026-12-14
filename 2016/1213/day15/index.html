@@ -21,8 +21,14 @@
 <input type="button" class="large_button" style="background-color:#DEF; height:48px; border-radius:24px; padding:0px 10px 0px 10px; font-size:130%;" value="素数である" disabled id="Button_YES" onclick="onButtonClick_Judge(event, true)">
 <input type="button" class="large_button" style="background-color:#DEF; height:48px; border-radius:24px; padding:0px 10px 0px 10px; font-size:130%;" value="素数ではない" disabled id="Button_NO" onclick="onButtonClick_Judge(event, false)">
 </div>
-<textarea id="textareaResults" rows="5" style="width:98%; margin:5px 1% 5px 1%; border:1px solid; border-color:#B0D4E5"></textarea><br>
-<span id="spanResults"><br></span>
+<span id="spanResults"></span>
+<input type="checkbox" id="splitResults">
+<label for="splitResults">正解と不正解を分けて表示</label>
+<textarea id="textareaResults" aria-label="回答履歴" rows="5" readonly></textarea>
+<div class="split-results">
+  <label>不正解<textarea id="incorrectResults" rows="5" readonly></textarea></label>
+  <label>正解<textarea id="correctResults" rows="5" readonly></textarea></label>
+</div>
 </div>
 
 <h2>「素数大富豪用 <span class="phrase">素数判定ドリル</span>」の仕様</h2>
