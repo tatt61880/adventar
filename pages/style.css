@@ -11,7 +11,7 @@ a:hover { color: #a63621; }
 :focus-visible { outline: 3px solid #b84c18; outline-offset: 2px; }
 header { background: #dbeafe; border-bottom: 1px solid #c1d9f1; }
 .bar, main, footer { width: min(100% - 2rem, 60rem); margin: auto; }
-.bar, .bar a, nav, section li a, .jump { display: flex; align-items: center; }
+.bar, .bar a, nav, section li a { display: flex; align-items: center; }
 .bar, nav { justify-content: space-between; }
 .bar { min-height: 4rem; font-size: .9rem; }
 .bar a:first-child {
@@ -72,7 +72,7 @@ section span {
   border-radius: .4rem;
   padding: .16rem .4rem;
 }
-.jump { flex-wrap: wrap; gap: .6rem; margin-bottom: 1.25rem; }
+.jump { display: none; }
 .jump a {
   background: white;
   border: 1px solid #c6d8ed;
@@ -141,7 +141,7 @@ footer h2 { font-size: 1.15rem; margin: 1.25rem 0 .8rem; }
   .profile dl { font-size: .92rem; column-gap: .45rem; }
   .calendars { grid-template-columns: 1fr; gap: 1rem; }
   section h2 { padding-inline: .65rem; font-size: clamp(.94rem, 4.6vw, 1.2rem); }
-  .jump { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .jump { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1.25rem; }
   .jump a { padding: .42rem .1rem; font-size: clamp(.85rem, 4vw, 1rem); }
   .bar, main, footer { width: calc(100% - 1.25rem); }
   .bar img { width: 34px; height: 34px; }

@@ -32,7 +32,7 @@ const highlight = asset('pages/highlight.js');
 const icon = '2016/1213/images/tatt61880.png';
 const drill = '2016/1213/src/isPrimeDrill.js';
 const drillScript = asset(drill);
-const calendars = ['2016/kuin', '2017/kuin', '2016/1213', '2016/tekka'];
+const calendars = ['2016/1213', '2016/tekka', '2016/kuin', '2017/kuin'];
 const titles = new Map([
   ['2016/1213/15', '素数大富豪用 素数判定ドリル'],
   ['2016/tekka/18', 'Tekkaでの活動と進捗忘年会'],
