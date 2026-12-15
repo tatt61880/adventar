@@ -37,12 +37,28 @@ const question = document.getElementById('span-target-num');
 const score = document.getElementById('span-results');
 const yes = document.getElementById('button-yes');
 const no = document.getElementById('button-no');
+const updatedLogs = new Set();
 let targetNum = 1213;
 let countTotal = 0;
 let countCorrect = 0;
 
 function showQuestion() {
   question.textContent = `「${targetNum}」は、`;
+}
+
+function addResult(id, result) {
+  const log = document.getElementById(id);
+  log.value = result + log.value;
+  updatedLogs.add(log);
+}
+
+function showLatestResults() {
+  // 非表示の欄は、表示方法を切り替えたときに先頭に戻す。
+  for (const log of updatedLogs) {
+    if (!log.offsetHeight) continue;
+    log.scrollTop = 0;
+    updatedLogs.delete(log);
+  }
 }
 
 function judge(answer) {
@@ -52,15 +68,13 @@ function judge(answer) {
   const result = `${correct ? '○' : '✕'}: ${targetNum} ${detail}\n`;
   const byAnswer = correct ? 'correct-results' : 'incorrect-results';
   const byNumber = prime ? 'prime-results' : 'composite-results';
-  for (const id of ['textarea-results', byAnswer, byNumber]) {
-    const log = document.getElementById(id);
-    log.value = result + log.value;
-  }
+  for (const id of ['textarea-results', byAnswer, byNumber]) addResult(id, result);
+  showLatestResults();
 
   countTotal++;
   if (correct) countCorrect++;
   const percent = Math.round(((100 * countCorrect) / countTotal) * 100) / 100;
-  score.textContent = `正答数/回答数 = ${countCorrect}/${countTotal} = ${percent}%`;
+  score.textContent = `正答数 / 回答数 = ${countCorrect} / ${countTotal} = ${percent}%`;
 
   targetNum = nextNumber();
   showQuestion();
@@ -87,5 +101,6 @@ showQuestion();
 yes.addEventListener('click', () => judge(true));
 no.addEventListener('click', () => judge(false));
 document.addEventListener('keydown', answerWithArrowKey);
+document.querySelector('.logs').addEventListener('change', showLatestResults);
 yes.disabled = false;
 no.disabled = false;
