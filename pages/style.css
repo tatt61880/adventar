@@ -143,6 +143,7 @@ pre:has(.javascript) { padding: 0; }
 /* 素数大富豪・Tekka の読み物 */
 article:has(.essay) { max-width: 46rem; }
 .essay .phrase { display: inline-block; }
+.essay .phrase kbd { margin-inline: .25em; }
 .essay { line-height: 1.9; line-break: strict; }
 .essay h2, .essay h3 { margin: 1.8em 0 .75em; text-wrap: balance; }
 .essay p { margin-block: 1em; }
