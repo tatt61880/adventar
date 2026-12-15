@@ -149,19 +149,30 @@ article:has(.essay) { max-width: 46rem; }
 .intro img { width: clamp(3rem, 12vw, 5rem); image-rendering: pixelated; }
 .intro p { margin: 0; }
 .drill { text-align: center; }
-.answers { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: .6rem 0; font-size: clamp(.85rem, 4.15vw, 1rem); }
+.question {
+  max-width: 26rem;
+  margin: 0 auto .6rem;
+  padding: 10px 4px 16px;
+  border-radius: .75rem;
+  background: #dbeafe;
+}
+.answers { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: .5rem 0 0; font-size: clamp(.85rem, 4.15vw, 1rem); }
 #span-target-num { font-weight: bold; font-size: 1.4rem; }
 .answers button {
   min-height: 48px;
-  padding: 0 10px;
-  border-radius: 24px;
-  background: #def;
+  padding: 6px 16px;
+  border: 1px solid #6191c1;
+  border-radius: .6rem;
+  background: white;
   color: #15385f;
   font-size: 130%;
   cursor: pointer;
   touch-action: manipulation;
 }
 .answers button:active { transform: translateY(1px); }
+@media (max-width: 360px) {
+  .answers button { padding-inline: 10px; }
+}
 #span-results { display: block; }
 .logs {
   display: grid;
