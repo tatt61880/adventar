@@ -7,6 +7,10 @@ function isPrime(num) {
 }
 // ↑素数かどうかを判定する関数はたったの7行です。ね、簡単でしょう？
 
+function toSuperscript(num) {
+  return String(num).replace(/\d/g, (digit) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[digit]);
+}
+
 function primeFactorizationNotation(num) {
   const factors = [];
   for (let i = 2; i * i <= num; i++) {
@@ -15,10 +19,10 @@ function primeFactorizationNotation(num) {
       num /= i;
       count++;
     }
-    if (count > 0) factors.push(count === 1 ? i : `${i} ^ ${count}`);
+    if (count > 0) factors.push(count === 1 ? i : `${i}${toSuperscript(count)}`);
   }
   if (num > 1) factors.push(num);
-  return factors.join(' x ');
+  return factors.join(' × ');
 }
 
 function nextNumber() {
