@@ -173,16 +173,28 @@ article:has(.essay) { max-width: 46rem; }
 .answers button:active { transform: translateY(1px); }
 .answers kbd { display: none; }
 @media (min-width: 30rem) and (hover: hover) and (pointer: fine) {
+  .answers button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
   .answers kbd {
-    display: inline-block;
-    min-width: 1.7em;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.5rem;
     border: 1px solid #b0cbe8;
-    border-bottom-width: 2px;
+    box-shadow: 0 1px #b0cbe8;
     border-radius: .3rem;
     background: #f3f8ff;
     color: #245d9b;
-    font: 1rem/1.35 system-ui, sans-serif;
-    vertical-align: .1em;
+  }
+  .answers kbd svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 }
 @media (max-width: 360px) {

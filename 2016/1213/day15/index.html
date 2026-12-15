@@ -19,8 +19,14 @@
 <div class="question">
 <span id="span-target-num" aria-live="polite">初期化中…（※このメッセージが5秒以上表示されている場合は、JavaScriptが機能していない可能性があります。）<br></span>
 <div class="answers">
-<button type="button" id="button-yes" aria-keyshortcuts="ArrowLeft" disabled><kbd aria-hidden="true">←</kbd> 素数である</button>
-<button type="button" id="button-no" aria-keyshortcuts="ArrowRight" disabled>素数ではない <kbd aria-hidden="true">→</kbd></button>
+<button type="button" id="button-yes" aria-keyshortcuts="ArrowLeft" disabled>
+  <kbd aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M14 8H2M7 3L2 8L7 13"/></svg></kbd>
+  素数である
+</button>
+<button type="button" id="button-no" aria-keyshortcuts="ArrowRight" disabled>
+  素数ではない
+  <kbd aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8H14M9 3L14 8L9 13"/></svg></kbd>
+</button>
 </div>
 </div>
 <span id="span-results"></span>
