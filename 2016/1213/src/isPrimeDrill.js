@@ -49,7 +49,7 @@ function judge(answer) {
   const prime = isPrime(targetNum);
   const correct = answer === prime;
   const detail = prime ? 'is a prime number.' : `= ${primeFactorizationNotation(targetNum)}`;
-  const result = `${correct ? '○' : '×'}: ${targetNum} ${detail}\n`;
+  const result = `${correct ? '○' : '✕'}: ${targetNum} ${detail}\n`;
   const byAnswer = correct ? 'correct-results' : 'incorrect-results';
   const byNumber = prime ? 'prime-results' : 'composite-results';
   for (const id of ['textarea-results', byAnswer, byNumber]) {
