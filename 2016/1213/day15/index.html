@@ -20,12 +20,12 @@
 <span id="span-target-num" aria-live="polite">初期化中…（※このメッセージが5秒以上表示されている場合は、JavaScriptが機能していない可能性があります。）<br></span>
 <div class="answers">
 <button type="button" id="button-yes" aria-keyshortcuts="ArrowLeft" disabled>
-  <kbd aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M14 8H2M7 3L2 8L7 13"/></svg></kbd>
+  <kbd aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><use href="#arrow-left"/></svg></kbd>
   素数である
 </button>
 <button type="button" id="button-no" aria-keyshortcuts="ArrowRight" disabled>
   素数ではない
-  <kbd aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8H14M9 3L14 8L9 13"/></svg></kbd>
+  <kbd aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><use href="#arrow-right"/></svg></kbd>
 </button>
 </div>
 </div>
@@ -56,7 +56,11 @@
 	</li>
 	<li>
 		3枚のカードを並べてできた1つの数が表示されています。<br>
-		その数が素数かどうかを考えて、「素数である」（←キー）か「素数ではない」（→キー）を選択してください。<br>
+		その数が素数かどうかを考えて、<span class="phrase">「素数である」（<kbd>
+			<svg role="img" aria-label="左矢印" width="14" height="14" viewBox="0 0 16 16"><path id="arrow-left" d="M14 8H2M7 3L2 8L7 13"/></svg>
+		</kbd>キー）</span>か<span class="phrase">「素数ではない」（<kbd>
+			<svg role="img" aria-label="右矢印" width="14" height="14" viewBox="0 0 16 16"><path id="arrow-right" d="M2 8H14M9 3L14 8L9 13"/></svg>
+		</kbd>キー）</span>を選択してください。<br>
 		正しい方を選んだら「○」が、間違った方を選んだら「✕」が表示されます。
 	</li>
 	<li>

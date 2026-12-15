@@ -171,6 +171,25 @@ article:has(.essay) { max-width: 46rem; }
   touch-action: manipulation;
 }
 .answers button:active { transform: translateY(1px); }
+.essay kbd {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.25rem;
+  border: 1px solid #b0cbe8;
+  box-shadow: 0 1px #b0cbe8;
+  border-radius: .3rem;
+  background: #f3f8ff;
+  color: #245d9b;
+  vertical-align: -.1rem;
+}
+.essay kbd svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .answers kbd { display: none; }
 @media (min-width: 30rem) and (hover: hover) and (pointer: fine) {
   .answers button {
@@ -180,21 +199,8 @@ article:has(.essay) { max-width: 46rem; }
   }
   .answers kbd {
     display: grid;
-    place-items: center;
     width: 1.75rem;
     height: 1.5rem;
-    border: 1px solid #b0cbe8;
-    box-shadow: 0 1px #b0cbe8;
-    border-radius: .3rem;
-    background: #f3f8ff;
-    color: #245d9b;
-  }
-  .answers kbd svg {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
 }
 @media (max-width: 360px) {
