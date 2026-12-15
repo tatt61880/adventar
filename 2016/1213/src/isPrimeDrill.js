@@ -37,6 +37,7 @@ const question = document.getElementById('span-target-num');
 const score = document.getElementById('span-results');
 const yes = document.getElementById('button-yes');
 const no = document.getElementById('button-no');
+const logs = document.querySelector('.logs');
 const updatedLogs = new Set();
 let targetNum = 1213;
 let countTotal = 0;
@@ -91,16 +92,22 @@ function answerWithArrowKey(event) {
 
   event.preventDefault();
   if (event.repeat) return;
-  const button = event.key === 'ArrowLeft' ? yes : no;
-  button.focus({ preventScroll: true });
-  button.click();
+  if (event.key === 'ArrowLeft') yes.click();
+  else no.click();
 }
 
 for (const log of document.querySelectorAll('.drill textarea')) log.value = '';
 showQuestion();
 yes.addEventListener('click', () => judge(true));
 no.addEventListener('click', () => judge(false));
+document.querySelector('.answers').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') event.preventDefault();
+});
 document.addEventListener('keydown', answerWithArrowKey);
-document.querySelector('.logs').addEventListener('change', showLatestResults);
+logs.addEventListener('change', showLatestResults);
+logs.addEventListener('click', (event) => {
+  // マウスで履歴を切り替えた後は、そのまま矢印キーで回答できるようにする。
+  if (event.target.matches('input:not(:focus-visible)')) event.target.blur();
+});
 yes.disabled = false;
 no.disabled = false;
