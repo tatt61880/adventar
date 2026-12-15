@@ -110,7 +110,7 @@ hr { border: 0; border-top: 1px solid #d6e2ef; margin: 1.2rem 0; }
 pre { margin: 0; padding: .9rem; background: #fafbfe; overflow: auto; tab-size: 4; font: 1rem/1.5 monospace; }
 pre:has(.javascript) { padding: 0; }
 .javascript {
-  --gutter: 3.6ch;
+  --gutter: 4.5ch; /* 行番号3桁と左右の余白 .75ch ずつ */
   display: block;
   position: relative;
   padding: .8rem .4rem .8rem calc(var(--gutter) + .5rem);
@@ -129,6 +129,7 @@ pre:has(.javascript) { padding: 0; }
   left: 0;
   width: var(--gutter);
   padding-right: .75ch;
+  white-space: nowrap;
   text-align: right;
   color: #526780;
   -webkit-user-select: none;
