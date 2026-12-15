@@ -17,10 +17,10 @@
 <script defer src="../src/isPrimeDrill.js"></script>
 <div class="drill">
 <div class="question">
-<span id="span-target-num">初期化中…（※このメッセージが5秒以上表示されている場合は、JavaScriptが機能していない可能性があります。）<br></span>
+<span id="span-target-num" aria-live="polite">初期化中…（※このメッセージが5秒以上表示されている場合は、JavaScriptが機能していない可能性があります。）<br></span>
 <div class="answers">
-<button type="button" id="button-yes" disabled>素数である</button>
-<button type="button" id="button-no" disabled>素数ではない</button>
+<button type="button" id="button-yes" aria-keyshortcuts="ArrowLeft" disabled><kbd aria-hidden="true">←</kbd> 素数である</button>
+<button type="button" id="button-no" aria-keyshortcuts="ArrowRight" disabled>素数ではない <kbd aria-hidden="true">→</kbd></button>
 </div>
 </div>
 <span id="span-results"></span>
@@ -50,11 +50,11 @@
 	</li>
 	<li>
 		3枚のカードを並べてできた1つの数が表示されています。<br>
-		その数について、素数かどうかを考えて「素数である」「素数ではない」のいずれかを選択してください。<br>
+		その数が素数かどうかを考えて、「素数である」（←キー）か「素数ではない」（→キー）を選択してください。<br>
 		正しい方を選んだら「○」が、間違った方を選んだら「✕」が表示されます。
 	</li>
 	<li>
-		クリックするたびに、対象となる数が更新されます。<br>
+		回答するたびに、対象となる数が更新されます。<br>
 		終わりはありません。気が済むまで判定してください(^^)
 	</li>
 	<li>

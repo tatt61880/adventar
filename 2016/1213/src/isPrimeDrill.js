@@ -66,9 +66,26 @@ function judge(answer) {
   showQuestion();
 }
 
+function answerWithArrowKey(event) {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.defaultPrevented || event.isComposing || !window.getSelection().isCollapsed) return;
+  // 履歴の切り替えやテキストの選択には通常の矢印キー操作を残す。
+  if (event.target !== document.body && event.target !== yes && event.target !== no) return;
+  const rect = question.getBoundingClientRect();
+  if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+
+  event.preventDefault();
+  if (event.repeat) return;
+  const button = event.key === 'ArrowLeft' ? yes : no;
+  button.focus({ preventScroll: true });
+  button.click();
+}
+
 for (const log of document.querySelectorAll('.drill textarea')) log.value = '';
 showQuestion();
 yes.addEventListener('click', () => judge(true));
 no.addEventListener('click', () => judge(false));
+document.addEventListener('keydown', answerWithArrowKey);
 yes.disabled = false;
 no.disabled = false;
