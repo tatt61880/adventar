@@ -10,6 +10,7 @@ hljs.registerLanguage('javascript', javascript);
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const site = 'https://tatt61880.github.io/adventar/';
+const siteOrigin = new URL(site).origin;
 const read = (path) => readFileSync(join(root, path), 'utf8').replaceAll('\r\n', '\n');
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
@@ -121,6 +122,12 @@ function listing({ dir, id, theme, label, files, heading }) {
     const body = read(`${dir}/day${day}/index.html`)
       .replaceAll('http://tatt.ch/adventar/2016/1213/15/', '../../1213/15/')
       .replaceAll('http://www.adventar.org/', 'https://adventar.org/')
+      .replace(/<!--[\s\S]*?-->|<a href="([^"]+)">([\s\S]*?)<\/a>/g, (html, href, label) => {
+        if (!href) return html; // HTMLコメントはそのまま残す。
+        const url = new URL(href, site);
+        if (url.origin === siteOrigin || !['http:', 'https:'].includes(url.protocol)) return html;
+        return newTab(href, label);
+      })
       .replace('../src/isPrimeDrill.js', '../src/' + posix.basename(drillScript))
       .replace(/<(\/?)h([12])>/g, (_, slash, level) => `<${slash}h${Number(level) + 1}>`)
       .replace(/###(\w+\.kn(?:\.txt|\.png)?)###/g, (_, name) => {
