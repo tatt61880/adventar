@@ -39,9 +39,12 @@ const yes = document.getElementById('button-yes');
 const no = document.getElementById('button-no');
 const logs = document.querySelector('.logs');
 const updatedLogs = new Set();
+const overall = { correct: 0, total: 0 };
+const byType = {
+  prime: { correct: 0, total: 0 },
+  composite: { correct: 0, total: 0 },
+};
 let targetNum = 1213;
-let countTotal = 0;
-let countCorrect = 0;
 
 function showQuestion() {
   question.textContent = `「${targetNum}」は、`;
@@ -62,20 +65,24 @@ function showLatestResults() {
   }
 }
 
+function recordAnswer(stats, correct) {
+  stats.total++;
+  if (correct) stats.correct++;
+  const percent = Math.round((stats.correct * 10000) / stats.total) / 100;
+  return `${stats.correct} / ${stats.total} = ${percent}%`;
+}
+
 function judge(answer) {
   const prime = isPrime(targetNum);
   const correct = answer === prime;
   const detail = prime ? 'is a prime number.' : `= ${primeFactorizationNotation(targetNum)}`;
   const result = `${correct ? '○' : '✕'}: ${targetNum} ${detail}\n`;
   const byAnswer = correct ? 'correct-results' : 'incorrect-results';
-  const byNumber = prime ? 'prime-results' : 'composite-results';
-  for (const id of ['textarea-results', byAnswer, byNumber]) addResult(id, result);
+  const type = prime ? 'prime' : 'composite';
+  for (const id of ['textarea-results', byAnswer, `${type}-results`]) addResult(id, result);
+  score.textContent = `正答数 / 回答数 = ${recordAnswer(overall, correct)}`;
+  document.getElementById(`${type}-score`).textContent = recordAnswer(byType[type], correct);
   showLatestResults();
-
-  countTotal++;
-  if (correct) countCorrect++;
-  const percent = Math.round(((100 * countCorrect) / countTotal) * 100) / 100;
-  score.textContent = `正答数 / 回答数 = ${countCorrect} / ${countTotal} = ${percent}%`;
 
   targetNum = nextNumber();
   showQuestion();

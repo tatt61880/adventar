@@ -206,7 +206,7 @@ article:has(.essay) { max-width: 46rem; }
 @media (max-width: 360px) {
   .answers button { padding-inline: 10px; }
 }
-#span-results { display: block; }
+#span-results { display: block; font-size: clamp(.85rem, 4.4vw, 1rem); }
 .logs {
   display: grid;
   grid-template-columns: 3fr 5fr 5fr;
