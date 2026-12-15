@@ -44,7 +44,8 @@ for (const [, title, path] of read('README.md').matchAll(/\[([^\]\n]+)\]\((\d{4}
 }
 
 function newTab(url, label, me = false) {
-  return `<a href="${url}" target="_blank" rel="${me ? 'me ' : ''}noopener noreferrer">${label}<svg role="img" aria-label="（別タブで開く）" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3H2v11h11V9M6 10l8-8M8 2h6v6"/></svg></a>`;
+  const linkIcon = '<svg role="img" aria-label="（別タブで開く）" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3H2v11h11V9M6 10l8-8M8 2h6v6"/></svg>';
+  return `<a href="${url}" target="_blank" rel="${me ? 'me ' : ''}noopener noreferrer">${label}<span class="new-tab-icon">${linkIcon}</span></a>`;
 }
 
 function page(path, title, content, { image = icon, code = false } = {}) {

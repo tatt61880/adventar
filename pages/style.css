@@ -37,7 +37,10 @@ section {
 #kuin-2017 { --accent: #126956; --pale: #ddf4ec; }
 #prime-2016 { --accent: #953d2b; --pale: #ffede6; }
 #tekka-2016 { --accent: #694191; --pale: #efe7fc; }
-a[target="_blank"] svg { width: .86em; height: .86em; margin-left: .28em; vertical-align: -.04em; }
+/* アイコンだけが次の行に送られないよう、直前の文字とつなぐ。 */
+.new-tab-icon { white-space: nowrap; }
+.new-tab-icon::before { content: "\2060"; }
+.new-tab-icon svg { width: .86em; height: .86em; margin-left: .28em; vertical-align: -.04em; }
 section h2 a { color: inherit; text-decoration-thickness: 1px; }
 section h2 {
   font-size: clamp(1rem, 2.24vw, 1.2rem);
@@ -60,7 +63,7 @@ section li a {
 }
 section li a:hover { background: var(--pale); }
 section li a::after { content: '›'; margin-left: auto; color: var(--accent); font-size: 1.2rem; }
-section span {
+section li span {
   min-width: 2rem;
   text-align: center;
   flex: none;
