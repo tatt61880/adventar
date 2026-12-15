@@ -117,7 +117,7 @@ pre:has(.javascript) { padding: 0; }
   background: linear-gradient(to right, #eaf1fa var(--gutter), transparent var(--gutter));
   color: #24364b;
   font: inherit;
-  font-size: clamp(.75rem, 3vw, 1rem);
+  font-size: clamp(.75rem, 2.8vw, 1rem);
   line-height: 1.4;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
