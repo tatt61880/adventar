@@ -120,7 +120,7 @@ function judge(answer) {
   const prime = isPrime(num);
   const correct = answer === prime;
   const detail = prime ? 'is a prime number.' : `= ${primeFactorizationNotation(num)}`;
-  const result = `${correct ? '○' : '✕'}: ${num} ${detail}\n`;
+  const result = `${correct ? '⭕' : '❌'}: ${num} ${detail}\n`;
   if (review) {
     addResult('review-results', result);
     reviewScore.textContent = `正答数 / 回答数 = ${recordAnswer(review, correct)}`;
