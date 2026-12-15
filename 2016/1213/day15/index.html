@@ -17,6 +17,7 @@
 <script defer src="../src/isPrimeDrill.js"></script>
 <div class="drill">
 <div class="question">
+<span id="review-progress" hidden></span>
 <span id="span-target-num" aria-live="polite">初期化中…（※このメッセージが5秒以上表示されている場合は、JavaScriptが機能していない可能性があります。）<br></span>
 <div class="answers">
 <button type="button" id="button-yes" aria-keyshortcuts="ArrowLeft" disabled>
@@ -29,7 +30,8 @@
 </button>
 </div>
 </div>
-<span id="span-results">回答数 0問</span>
+<div id="practice">
+<span id="span-results" class="score">回答数 0問</span>
 <div class="logs" role="group" aria-label="回答履歴の表示方法">
   <input type="radio" name="log-mode" id="by-time" checked>
   <label for="by-time">時系列</label>
@@ -46,6 +48,14 @@
     <label>素数（<span id="prime-score">0問</span>）<textarea id="prime-results" rows="5" readonly></textarea></label>
     <label>合成数（<span id="composite-score">0問</span>）<textarea id="composite-results" rows="5" readonly></textarea></label>
   </div>
+</div>
+<button type="button" class="review-button" id="start-review" disabled>不正解を復習（0問）</button>
+</div>
+<div id="review" hidden>
+  <span id="review-score" class="score"></span>
+  <textarea id="review-results" aria-label="復習の回答履歴" rows="5" readonly></textarea>
+  <button type="button" class="review-button" id="retry-review" hidden></button>
+  <button type="button" class="review-button" id="end-review">通常に戻る</button>
 </div>
 </div>
 
@@ -66,6 +76,11 @@
 	<li>
 		回答するたびに、対象となる数が更新されます。<br>
 		終わりはありません。気が済むまで判定してください(^^)
+	</li>
+	<li>
+		「不正解を復習」を選ぶと、間違えた数がランダムな順で1回ずつ出題されます。<br>
+		復習でまた間違えた問題だけを、もう一度解き直せます。<br>
+		復習の成績と履歴は通常のものとは別です。「通常に戻る」で元の問題から再開できます。
 	</li>
 	<li>
 		3枚目のカードは1,3,7,9,11,13のどれかに限定しました。<br>

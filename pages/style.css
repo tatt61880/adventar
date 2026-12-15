@@ -206,7 +206,32 @@ article:has(.essay) { max-width: 46rem; }
 @media (max-width: 360px) {
   .answers button { padding-inline: 10px; }
 }
-#span-results { display: block; font-size: clamp(.85rem, 4.4vw, 1rem); }
+.score { display: block; font-size: clamp(.85rem, 4.4vw, 1rem); }
+.answers[hidden] { display: none; }
+#review-progress {
+  padding: .2rem .55rem;
+  border-radius: .4rem;
+  background: #245d9b;
+  color: white;
+  font-size: .875rem;
+  vertical-align: .15em;
+  white-space: nowrap;
+}
+#review-results { margin-top: .5rem; }
+.review-button {
+  min-height: 44px;
+  margin-top: .75rem;
+  padding: .4rem 1rem;
+  border: 1px solid #6191c1;
+  border-radius: .5rem;
+  background: #f3f8ff;
+  color: #245d9b;
+  font-size: 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.review-button:disabled { border-color: #c8d5e3; background: #f7f9fb; color: #637487; cursor: default; }
+.review-button:enabled:active { transform: translateY(1px); }
 .logs {
   display: grid;
   grid-template-columns: 3fr 5fr 5fr;

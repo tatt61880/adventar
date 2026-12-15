@@ -37,7 +37,15 @@ const question = document.getElementById('span-target-num');
 const score = document.getElementById('span-results');
 const yes = document.getElementById('button-yes');
 const no = document.getElementById('button-no');
+const answers = document.querySelector('.answers');
 const logs = document.querySelector('.logs');
+const practicePanel = document.getElementById('practice');
+const reviewPanel = document.getElementById('review');
+const progress = document.getElementById('review-progress');
+const reviewScore = document.getElementById('review-score');
+const start = document.getElementById('start-review');
+const retry = document.getElementById('retry-review');
+const mistakes = new Set();
 const updatedLogs = new Set();
 const overall = { correct: 0, total: 0 };
 const byType = {
@@ -45,9 +53,43 @@ const byType = {
   composite: { correct: 0, total: 0 },
 };
 let targetNum = 1213;
+let review = null;
+
+function currentNumber() {
+  return review ? review.numbers[review.total] : targetNum;
+}
 
 function showQuestion() {
-  question.textContent = `「${targetNum}」は、`;
+  const num = currentNumber();
+  const finished = num === undefined;
+  question.textContent = finished ? '復習完了！' : `「${num}」は、`;
+  answers.hidden = finished;
+  progress.hidden = !review || finished;
+  if (!review) return;
+  if (!finished) progress.textContent = `復習 ${review.total + 1} / ${review.numbers.length}`;
+  retry.hidden = !finished || review.mistakes.length === 0;
+  if (!retry.hidden) retry.textContent = `もう一度復習（${review.mistakes.length}問）`;
+}
+
+function setReview(session) {
+  // 非表示になるボタンにフォーカスが残ると、直後の矢印キーで回答できない。
+  document.querySelector('.review-button:focus')?.blur();
+  review = session;
+  practicePanel.hidden = review !== null;
+  reviewPanel.hidden = review === null;
+  showQuestion();
+  document.querySelector('.question').scrollIntoView({ block: 'nearest' });
+}
+
+function startReview(missed) {
+  const numbers = [...missed];
+  for (let i = numbers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+  }
+  reviewScore.textContent = '回答数 0問';
+  document.getElementById('review-results').value = '';
+  setReview({ numbers, correct: 0, total: 0, mistakes: [] });
 }
 
 function addResult(id, result) {
@@ -73,23 +115,35 @@ function recordAnswer(stats, correct) {
 }
 
 function judge(answer) {
-  const prime = isPrime(targetNum);
+  const num = currentNumber();
+  if (num === undefined) return;
+  const prime = isPrime(num);
   const correct = answer === prime;
-  const detail = prime ? 'is a prime number.' : `= ${primeFactorizationNotation(targetNum)}`;
-  const result = `${correct ? '○' : '✕'}: ${targetNum} ${detail}\n`;
-  const byAnswer = correct ? 'correct-results' : 'incorrect-results';
-  const type = prime ? 'prime' : 'composite';
-  for (const id of ['textarea-results', byAnswer, `${type}-results`]) addResult(id, result);
-  score.textContent = `正答数 / 回答数 = ${recordAnswer(overall, correct)}`;
-  document.getElementById(`${type}-score`).textContent = recordAnswer(byType[type], correct);
+  const detail = prime ? 'is a prime number.' : `= ${primeFactorizationNotation(num)}`;
+  const result = `${correct ? '○' : '✕'}: ${num} ${detail}\n`;
+  if (review) {
+    addResult('review-results', result);
+    reviewScore.textContent = `正答数 / 回答数 = ${recordAnswer(review, correct)}`;
+    if (!correct) review.mistakes.push(num);
+  } else {
+    const byAnswer = correct ? 'correct-results' : 'incorrect-results';
+    const type = prime ? 'prime' : 'composite';
+    for (const id of ['textarea-results', byAnswer, `${type}-results`]) addResult(id, result);
+    score.textContent = `正答数 / 回答数 = ${recordAnswer(overall, correct)}`;
+    document.getElementById(`${type}-score`).textContent = recordAnswer(byType[type], correct);
+    if (!correct) {
+      mistakes.add(num);
+      start.disabled = false;
+      start.textContent = `不正解を復習（${mistakes.size}問）`;
+    }
+    targetNum = nextNumber();
+  }
   showLatestResults();
-
-  targetNum = nextNumber();
   showQuestion();
 }
 
 function answerWithArrowKey(event) {
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (answers.hidden || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.defaultPrevented || event.isComposing || !window.getSelection().isCollapsed) return;
   // 履歴の切り替えやテキストの選択には通常の矢印キー操作を残す。
@@ -107,7 +161,7 @@ for (const log of document.querySelectorAll('.drill textarea')) log.value = '';
 showQuestion();
 yes.addEventListener('click', () => judge(true));
 no.addEventListener('click', () => judge(false));
-document.querySelector('.answers').addEventListener('keydown', (event) => {
+answers.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') event.preventDefault();
 });
 document.addEventListener('keydown', answerWithArrowKey);
@@ -116,5 +170,8 @@ logs.addEventListener('click', (event) => {
   // マウスで履歴を切り替えた後は、そのまま矢印キーで回答できるようにする。
   if (event.target.matches('input:not(:focus-visible)')) event.target.blur();
 });
+start.addEventListener('click', () => startReview(mistakes));
+retry.addEventListener('click', () => startReview(review.mistakes));
+document.getElementById('end-review').addEventListener('click', () => setReview(null));
 yes.disabled = false;
 no.disabled = false;
