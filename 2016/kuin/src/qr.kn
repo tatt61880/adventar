@@ -54,9 +54,9 @@ const QR_MODE_ALPHABET: bit8 :: 1b8
 const QR_MODE_8BIT:     bit8 :: 2b8
 const QR_MODE_KANJI:    bit8 :: 3b8
 {バージョン(型番)グループ}
-const QR_VRESION_S: int :: 0 { 1 ～  9}
-const QR_VRESION_M: int :: 1 {10 ～ 26}
-const QR_VRESION_L: int :: 2 {27 ～ 40}
+const QR_VERSION_S: int :: 0 { 1 ～  9}
+const QR_VERSION_M: int :: 1 {10 ～ 26}
+const QR_VERSION_L: int :: 2 {27 ～ 40}
 
 const MAX_ALLCODEWORD:  int :: 3706 {総コードワード数最大値}
 const MAX_DATACODEWORD: int :: 2956 {データコードワード最大値(バージョン40-L)}
@@ -253,7 +253,7 @@ class QrEncode()
 	var m_bAutoExtent: int {バージョン(型番)自動拡張指定フラグ}
 	var m_nMaskingNo: int {マスキングパターン番号}
 
-	var m_nSymbleSize: int
+	var m_nSymbolSize: int
 	var m_byModuleData: [][]bit8 {[x][y]}
 	{
 	bit5:機能モジュール（マスキング対象外）フラグ
@@ -284,7 +284,7 @@ class QrEncode()
 		do me.m_bAutoExtent :: 0
 		do me.m_nMaskingNo :: 0
 
-		do me.m_nSymbleSize :: 0
+		do me.m_nSymbolSize :: 0
 		do me.m_byModuleData :: #[@MAX_MODULESIZE, @MAX_MODULESIZE]bit8
 
 		do me.m_ncDataCodeWordBit :: 0
@@ -341,10 +341,10 @@ class QrEncode()
 
 		{ターミネータコード"0000"付加}
 		var ncDataCodeWord: int :: @qrVersionInfo[me.m_nVersion].ncDataCodeWord[nLevel]
-		var ncTerminater: int :: lib@min(4, (ncDataCodeWord * 8) - me.m_ncDataCodeWordBit)
+		var ncTerminator: int :: lib@min(4, (ncDataCodeWord * 8) - me.m_ncDataCodeWordBit)
 
-		if(ncTerminater > 0)
-			do me.m_ncDataCodeWordBit :: me.SetBitStream(me.m_ncDataCodeWordBit, 0b16, ncTerminater)
+		if(ncTerminator > 0)
+			do me.m_ncDataCodeWordBit :: me.SetBitStream(me.m_ncDataCodeWordBit, 0b16, ncTerminator)
 		end if
 
 		{パディングコード"11101100, 00010001"付加}
@@ -434,7 +434,7 @@ class QrEncode()
 			do nBlockNo :+ 1
 		end for
 
-		do me.m_nSymbleSize :: me.m_nVersion * 4 + 17
+		do me.m_nSymbolSize :: me.m_nVersion * 4 + 17
 
 		{モジュール配置}
 		do me.formatModule()
@@ -447,23 +447,23 @@ class QrEncode()
 	戻り値：バージョン番号（容量オーバー時=0）
 	}
 	func getEncodeVersion(nVersion: int, lpsSource: []bit8, ncLength: int): int
-		var nVerGroup: int :: nVersion >= 27 ?(@QR_VRESION_L, (nVersion >= 10 ?(@QR_VRESION_M, @QR_VRESION_S)))
+		var nVerGroup: int :: nVersion >= 27 ?(@QR_VERSION_L, (nVersion >= 10 ?(@QR_VERSION_M, @QR_VERSION_S)))
 
-		for i(nVerGroup, @QR_VRESION_L)
+		for i(nVerGroup, @QR_VERSION_L)
 			if(me.EncodeSourceData(lpsSource, ncLength, i))
-				if(i = @QR_VRESION_S)
+				if(i = @QR_VERSION_S)
 					for j(1, 9)
 						if((me.m_ncDataCodeWordBit + 7) / 8 <= @qrVersionInfo[j].ncDataCodeWord[me.m_nLevel])
 							ret j
 						end if
 					end for
-				elif(i = @QR_VRESION_M)
+				elif(i = @QR_VERSION_M)
 					for j(10, 26)
 						if((me.m_ncDataCodeWordBit + 7) / 8 <= @qrVersionInfo[j].ncDataCodeWord[me.m_nLevel])
 							ret j
 						end if
 					end for
-				elif(i = @QR_VRESION_L)
+				elif(i = @QR_VERSION_L)
 					for j(27, 40)
 						if((me.m_ncDataCodeWordBit + 7) / 8 <= @qrVersionInfo[j].ncDataCodeWord[me.m_nLevel])
 							ret j
@@ -518,7 +518,7 @@ class QrEncode()
 
 		do me.m_ncDataBlock :+ 1
 
-		{隣接する英数字モードブロックと数字モードブロックの並びをを条件により結合}
+		{隣接する英数字モードブロックと数字モードブロックの並びを条件により結合}
 		var ncSrcBits: int {元のビット長}
 		var ncDstBits: int {単一の英数字モードブロック化した場合のビット長}
 		var nBlock: int :: 0
@@ -995,8 +995,8 @@ class QrEncode()
 		do me.SetFormatInfoPattern(me.m_nMaskingNo) {フォーマット情報パターン配置}
 
 		{モジュールパターンをブール値に変換}
-		for i(0, me.m_nSymbleSize - 1)
-			for j(0, me.m_nSymbleSize - 1)
+		for i(0, me.m_nSymbolSize - 1)
+			for j(0, me.m_nSymbolSize - 1)
 				do me.m_byModuleData[i][j] :: (me.m_byModuleData[i][j].and(@x11) <> @x00) $ bit8
 			end for
 		end for
@@ -1009,17 +1009,17 @@ class QrEncode()
 	func setFunctionModule()
 		{位置検出パターン}
 		do me.SetFinderPattern(0, 0)
-		do me.SetFinderPattern(me.m_nSymbleSize - 7, 0)
-		do me.SetFinderPattern(0, me.m_nSymbleSize - 7)
+		do me.SetFinderPattern(me.m_nSymbolSize - 7, 0)
+		do me.SetFinderPattern(0, me.m_nSymbolSize - 7)
 
 		{位置検出パターンセパレータ}
 		for i(0, 7)
 			do me.m_byModuleData[i][7] :: @x20
 			do me.m_byModuleData[7][i] :: @x20
-			do me.m_byModuleData[me.m_nSymbleSize - 8    ][i] :: @x20
-			do me.m_byModuleData[me.m_nSymbleSize - 8 + i][7] :: @x20
-			do me.m_byModuleData[i][me.m_nSymbleSize - 8    ] :: @x20
-			do me.m_byModuleData[7][me.m_nSymbleSize - 8 + i] :: @x20
+			do me.m_byModuleData[me.m_nSymbolSize - 8    ][i] :: @x20
+			do me.m_byModuleData[me.m_nSymbolSize - 8 + i][7] :: @x20
+			do me.m_byModuleData[i][me.m_nSymbolSize - 8    ] :: @x20
+			do me.m_byModuleData[7][me.m_nSymbolSize - 8 + i] :: @x20
 		end for
 
 		{フォーマット情報記述位置を機能モジュール部として登録}
@@ -1029,8 +1029,8 @@ class QrEncode()
 		end for
 
 		for i(0, 7)
-			do me.m_byModuleData[me.m_nSymbleSize - 8 + i][8] :: @x20
-			do me.m_byModuleData[8][me.m_nSymbleSize - 8 + i] :: @x20
+			do me.m_byModuleData[me.m_nSymbolSize - 8 + i][8] :: @x20
+			do me.m_byModuleData[8][me.m_nSymbolSize - 8 + i] :: @x20
 		end for
 
 		{バージョン情報パターン}
@@ -1046,7 +1046,7 @@ class QrEncode()
 		end for
 
 		{タイミングパターン}
-		for i(8, me.m_nSymbleSize - 9)
+		for i(8, me.m_nSymbolSize - 9)
 			do me.m_byModuleData[i][6] :: ((i % 2) = 0) ?(@x30, @x20)
 			do me.m_byModuleData[6][i] :: ((i % 2) = 0) ?(@x30, @x20)
 		end for
@@ -1118,8 +1118,8 @@ class QrEncode()
 
 		for i(0, 5)
 			for j(0, 2)
-				do me.m_byModuleData[i][me.m_nSymbleSize - 11 + j] :: (nVerData.and((1b64).shl(i * 3 + j)) <> 0b64) ?(@x30, @x20)
-				do me.m_byModuleData[me.m_nSymbleSize - 11 + j][i] :: me.m_byModuleData[i][me.m_nSymbleSize - 11 + j]
+				do me.m_byModuleData[i][me.m_nSymbolSize - 11 + j] :: (nVerData.and((1b64).shl(i * 3 + j)) <> 0b64) ?(@x30, @x20)
+				do me.m_byModuleData[me.m_nSymbolSize - 11 + j][i] :: me.m_byModuleData[i][me.m_nSymbolSize - 11 + j]
 			end for
 		end for
 	end func
@@ -1128,8 +1128,8 @@ class QrEncode()
 	用  途：データパターン配置
 	}
 	func setCodeWordPattern()
-		var x: int :: me.m_nSymbleSize
-		var y: int :: me.m_nSymbleSize - 1
+		var x: int :: me.m_nSymbolSize
+		var y: int :: me.m_nSymbolSize - 1
 
 		var nCoef_x:int :: 1 {ｘ軸配置向き}
 		var nCoef_y:int :: 1 {ｙ軸配置向き}
@@ -1141,8 +1141,8 @@ class QrEncode()
 					do nCoef_x :* -1
 					if(nCoef_x < 0)
 						do y :+ nCoef_y
-						if(y < 0 | y = me.m_nSymbleSize)
-							do y :: (y < 0) ?(0, me.m_nSymbleSize - 1)
+						if(y < 0 | y = me.m_nSymbolSize)
+							do y :: (y < 0) ?(0, me.m_nSymbolSize - 1)
 							do nCoef_y :* -1
 							do x :- 2
 							if(x = 6) {タイミングパターン}
@@ -1162,8 +1162,8 @@ class QrEncode()
 	引  数：マスキングパターン番号
 	}
 	func SetMaskingPattern(nPatternNo: int)
-		for i(0, me.m_nSymbleSize - 1)
-			for j(0, me.m_nSymbleSize - 1)
+		for i(0, me.m_nSymbolSize - 1)
+			for j(0, me.m_nSymbolSize - 1)
 				if(! (me.m_byModuleData[j][i].and(@x20) <> @x00)) {機能モジュールを除外}
 					var bMask: bool
 					switch (nPatternNo)
@@ -1239,14 +1239,14 @@ class QrEncode()
 
 		{右上位置検出パターン下配置}
 		for i(0, 7)
-			do me.m_byModuleData[me.m_nSymbleSize - 1 - i][8] :: (nFormatData.and((1b64).shl(i)) <> 0b64) ?(@x30, @x20)
+			do me.m_byModuleData[me.m_nSymbolSize - 1 - i][8] :: (nFormatData.and((1b64).shl(i)) <> 0b64) ?(@x30, @x20)
 		end for
 
 		{左下位置検出パターン右配置}
-		do me.m_byModuleData[8][me.m_nSymbleSize - 8] :: @x30 {固定暗モジュール}
+		do me.m_byModuleData[8][me.m_nSymbolSize - 8] :: @x30 {固定暗モジュール}
 
 		for i(8, 14)
-			do me.m_byModuleData[8][me.m_nSymbleSize - 15 + i] :: (nFormatData.and((1b64).shl(i)) <> 0b64) ?(@x30, @x20)
+			do me.m_byModuleData[8][me.m_nSymbolSize - 15 + i] :: (nFormatData.and((1b64).shl(i)) <> 0b64) ?(@x30, @x20)
 		end for
 	end func
 
@@ -1257,12 +1257,12 @@ class QrEncode()
 		var nPenalty: int :: 0
 
 		{同色の列の隣接モジュール}
-		for i(0, me.m_nSymbleSize - 1)
-			for j(0, me.m_nSymbleSize - 5)
+		for i(0, me.m_nSymbolSize - 1)
+			for j(0, me.m_nSymbolSize - 5)
 				var nCount: int :: 1
 
 				var k: int
-				for k_(j + 1, me.m_nSymbleSize - 1)
+				for k_(j + 1, me.m_nSymbolSize - 1)
 					do k :: k_
 					if((me.m_byModuleData[i][j].and(@x11) = @x00) = ((me.m_byModuleData[i][k_].and(@x11) = @x00)))
 						do nCount :+ 1
@@ -1280,11 +1280,11 @@ class QrEncode()
 		end for
 
 		{同色の行の隣接モジュール}
-		for i(0, me.m_nSymbleSize - 1)
-			for j(0, me.m_nSymbleSize - 5)
+		for i(0, me.m_nSymbolSize - 1)
+			for j(0, me.m_nSymbolSize - 5)
 				var nCount: int :: 1
 				var k: int
-				for k_(j + 1, me.m_nSymbleSize - 1)
+				for k_(j + 1, me.m_nSymbolSize - 1)
 					do k :: k_
 					if((me.m_byModuleData[j][i].and(@x11) = @x00) = ((me.m_byModuleData[k_][i].and(@x11) = @x00)))
 						do nCount :+ 1
@@ -1302,8 +1302,8 @@ class QrEncode()
 		end for
 
 		{同色のモジュールブロック（２×２）}
-		for i(0, me.m_nSymbleSize - 2)
-			for j(0, me.m_nSymbleSize - 2)
+		for i(0, me.m_nSymbolSize - 2)
+			for j(0, me.m_nSymbolSize - 2)
 				if(  ((me.m_byModuleData[i][j].and(@x11) = @x00) = (me.m_byModuleData[i + 1][j    ].and(@x11) = @x00)) &
 					|((me.m_byModuleData[i][j].and(@x11) = @x00) = (me.m_byModuleData[i    ][j + 1].and(@x11) = @x00)) &
 					|((me.m_byModuleData[i][j].and(@x11) = @x00) = (me.m_byModuleData[i + 1][j + 1].and(@x11) = @x00)))
@@ -1313,8 +1313,8 @@ class QrEncode()
 		end for
 
 		{同一列における 1:1:3:1:1 比率（暗:明:暗:明:暗）のパターン}
-		for i(0, me.m_nSymbleSize - 1)
-			for j(0, me.m_nSymbleSize - 7)
+		for i(0, me.m_nSymbolSize - 1)
+			for j(0, me.m_nSymbolSize - 7)
 				if(((j = 0) |                      (!(me.m_byModuleData[i][j - 1].and(@x11) <> @x00))) & {明 または シンボル外}
 					|                              (  me.m_byModuleData[i][j    ].and(@x11) <> @x00)   & {暗 - 1}
 					|                              (!(me.m_byModuleData[i][j + 1].and(@x11) <> @x00))  & {明 - 1}
@@ -1323,14 +1323,14 @@ class QrEncode()
 					|                              (  me.m_byModuleData[i][j + 4].and(@x11) <> @x00)   & {暗 ┘ }
 					|                              (!(me.m_byModuleData[i][j + 5].and(@x11) <> @x00))  & {明 - 1}
 					|                              (  me.m_byModuleData[i][j + 6].and(@x11) <> @x00)   & {暗 - 1}
-					|((j = me.m_nSymbleSize - 7) | (!(me.m_byModuleData[i][j + 7].and(@x11) <> @x00))))  {明 または シンボル外}
+					|((j = me.m_nSymbolSize - 7) | (!(me.m_byModuleData[i][j + 7].and(@x11) <> @x00))))  {明 または シンボル外}
 					{前または後に4以上の明パターン}
 					if(                       ((j < 2 | !(me.m_byModuleData[i][j - 2].and(@x11) <> @x00)) &
 						|                      (j < 3 | !(me.m_byModuleData[i][j - 3].and(@x11) <> @x00)) &
 						|                      (j < 4 | !(me.m_byModuleData[i][j - 4].and(@x11) <> @x00))) |
-						|((j >= me.m_nSymbleSize -  8 | !(me.m_byModuleData[i][j + 8].and(@x11) <> @x00)) &
-						| (j >= me.m_nSymbleSize -  9 | !(me.m_byModuleData[i][j + 9].and(@x11) <> @x00)) &
-						| (j >= me.m_nSymbleSize - 10 | !(me.m_byModuleData[i][j +10].and(@x11) <> @x00))))
+						|((j >= me.m_nSymbolSize -  8 | !(me.m_byModuleData[i][j + 8].and(@x11) <> @x00)) &
+						| (j >= me.m_nSymbolSize -  9 | !(me.m_byModuleData[i][j + 9].and(@x11) <> @x00)) &
+						| (j >= me.m_nSymbolSize - 10 | !(me.m_byModuleData[i][j +10].and(@x11) <> @x00))))
 						do nPenalty :+ 40
 					end if
 				end if
@@ -1338,8 +1338,8 @@ class QrEncode()
 		end for
 
 		{同一行における 1:1:3:1:1 比率（暗:明:暗:明:暗）のパターン}
-		for i(0, me.m_nSymbleSize - 1)
-			for j(0, me.m_nSymbleSize - 7)
+		for i(0, me.m_nSymbolSize - 1)
+			for j(0, me.m_nSymbolSize - 7)
 				if(((j = 0) |                      (!(me.m_byModuleData[j - 1][i].and(@x11) <> @x00))) & {明 または シンボル外}
 					|                              (  me.m_byModuleData[j    ][i].and(@x11) <> @x00)   & {暗 - 1}
 					|                              (!(me.m_byModuleData[j + 1][i].and(@x11) <> @x00))  & {明 - 1}
@@ -1348,14 +1348,14 @@ class QrEncode()
 					|                              (  me.m_byModuleData[j + 4][i].and(@x11) <> @x00)   & {暗 ┘ }
 					|                              (!(me.m_byModuleData[j + 5][i].and(@x11) <> @x00))  & {明 - 1}
 					|                              (  me.m_byModuleData[j + 6][i].and(@x11) <> @x00)   & {暗 - 1}
-					|((j = me.m_nSymbleSize - 7) | (!(me.m_byModuleData[j + 7][i].and(@x11) <> @x00))))  {明 または シンボル外}
+					|((j = me.m_nSymbolSize - 7) | (!(me.m_byModuleData[j + 7][i].and(@x11) <> @x00))))  {明 または シンボル外}
 					{前または後に4以上の明パターン}
 					if(                       ((j < 2 | !(me.m_byModuleData[j - 2][i].and(@x11) <> @x00)) &
 						|                      (j < 3 | !(me.m_byModuleData[j - 3][i].and(@x11) <> @x00)) &
 						|                      (j < 4 | !(me.m_byModuleData[j - 4][i].and(@x11) <> @x00))) |
-						|((j >= me.m_nSymbleSize -  8 | !(me.m_byModuleData[j + 8][i].and(@x11) <> @x00)) &
-						| (j >= me.m_nSymbleSize -  9 | !(me.m_byModuleData[j + 9][i].and(@x11) <> @x00)) &
-						| (j >= me.m_nSymbleSize - 10 | !(me.m_byModuleData[j +10][i].and(@x11) <> @x00))))
+						|((j >= me.m_nSymbolSize -  8 | !(me.m_byModuleData[j + 8][i].and(@x11) <> @x00)) &
+						| (j >= me.m_nSymbolSize -  9 | !(me.m_byModuleData[j + 9][i].and(@x11) <> @x00)) &
+						| (j >= me.m_nSymbolSize - 10 | !(me.m_byModuleData[j +10][i].and(@x11) <> @x00))))
 						do nPenalty :+ 40
 					end if
 				end if
@@ -1364,22 +1364,22 @@ class QrEncode()
 
 		{全体に対する暗モジュールの占める割合}
 		var nCount: int :: 0
-		for i(0, me.m_nSymbleSize - 1)
-			for j(0, me.m_nSymbleSize - 1)
+		for i(0, me.m_nSymbolSize - 1)
+			for j(0, me.m_nSymbolSize - 1)
 				if(! (me.m_byModuleData[i][j].and(@x11) <> @x00))
 					do nCount :+ 1
 				end if
 			end for
 		end for
 
-		do nPenalty :+ ((50 - ((nCount * 100) / (me.m_nSymbleSize * me.m_nSymbleSize))).abs() / 5) * 10
+		do nPenalty :+ ((50 - ((nCount * 100) / (me.m_nSymbolSize * me.m_nSymbolSize))).abs() / 5) * 10
 		ret nPenalty
 	end func
 
 	+*func toStr(): []char
 		var retVal: []char :: ""
-		for y(0, me.m_nSymbleSize - 1)
-			for x(0, me.m_nSymbleSize - 1)
+		for y(0, me.m_nSymbolSize - 1)
+			for x(0, me.m_nSymbolSize - 1)
 				if(me.m_byModuleData[x][y] <> @x00)
 					do retVal :~ "0"
 				else
@@ -1396,11 +1396,11 @@ class QrEncode()
 		if(bCellSizeMode)
 			do cellSize :: size
 		else
-			do cellSize :: size / (me.m_nSymbleSize + 2 * @QR_MARGIN) $ float
+			do cellSize :: size / (me.m_nSymbolSize + 2 * @QR_MARGIN) $ float
 		end if
-		do draw@rect(x0, y0, (me.m_nSymbleSize + 2 * @QR_MARGIN) $ float * cellSize, (me.m_nSymbleSize + 2 * @QR_MARGIN) $ float * cellSize, 0xFFFFFFFF)
-		for x(0, me.m_nSymbleSize - 1)
-			for y(0, me.m_nSymbleSize - 1)
+		do draw@rect(x0, y0, (me.m_nSymbolSize + 2 * @QR_MARGIN) $ float * cellSize, (me.m_nSymbolSize + 2 * @QR_MARGIN) $ float * cellSize, 0xFFFFFFFF)
+		for x(0, me.m_nSymbolSize - 1)
+			for y(0, me.m_nSymbolSize - 1)
 				if(me.m_byModuleData[x][y] <> @x00)
 					do draw@rect(x0 + (x + @QR_MARGIN) $ float * cellSize, y0 + (y + @QR_MARGIN) $ float * cellSize, cellSize, cellSize, 0xFF000000)
 				else

@@ -163,7 +163,7 @@ end func
 
 var paused: bool
 func isPaused() : bool
-	{スペースキーを押ししたときにポーズ状態をトグルします。}
+	{スペースキーを押したときにポーズ状態をトグルします。}
 	if((input@pad(0, %a) = 1))
 		do @paused :: !@paused
 	end if
