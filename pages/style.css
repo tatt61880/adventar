@@ -155,6 +155,13 @@ article:has(.essay) { max-width: 46rem; }
 .intro img { width: clamp(3rem, 12vw, 5rem); image-rendering: pixelated; }
 .intro p { margin: 0; }
 .drill { text-align: center; }
+.drill button, .logs > label {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
 .question {
   max-width: 26rem;
   margin: 0 auto .6rem;
@@ -172,8 +179,6 @@ article:has(.essay) { max-width: 46rem; }
   background: white;
   color: #15385f;
   font-size: 130%;
-  cursor: pointer;
-  touch-action: manipulation;
 }
 .answers button:active { transform: translateY(1px); }
 .essay kbd {
@@ -232,8 +237,6 @@ article:has(.essay) { max-width: 46rem; }
   background: #f3f8ff;
   color: #245d9b;
   font-size: 1rem;
-  cursor: pointer;
-  touch-action: manipulation;
 }
 .review-button:disabled { border-color: #c8d5e3; background: #f7f9fb; color: #637487; cursor: default; }
 .review-button:enabled:active { transform: translateY(1px); }
@@ -253,7 +256,6 @@ article:has(.essay) { max-width: 46rem; }
   border: 1px solid #b0cbe8;
   background: #f3f8ff;
   color: #245d9b;
-  cursor: pointer;
 }
 .logs > label:first-of-type { border-radius: .6rem 0 0 .6rem; }
 .logs > label:last-of-type { border-radius: 0 .6rem .6rem 0; }
