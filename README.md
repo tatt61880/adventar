@@ -22,7 +22,7 @@
 | 10 | [マンデルブロー集合](2016/kuin/src/mandelbrot.kn) · [画像](2016/kuin/output_images/mandelbrot.kn.png) | [カウントダウン](2017/kuin/src/countdown.kn) · [画像](2017/kuin/output_images/countdown.kn.png) |
 | 11 | [ポッキーかプリッツか](2016/kuin/src/pocky_or_pretz.kn) · [出力](2016/kuin/output_txt/pocky_or_pretz.kn.txt) | [ヴァンパイア数](2017/kuin/src/vampire_number.kn) · [出力](2017/kuin/output_txt/vampire_number.kn.txt) |
 | 12 | [カレンダー](2016/kuin/src/calendar.kn) · [画像](2016/kuin/output_images/calendar.kn.png) | [干支](2017/kuin/src/eto.kn) · [出力](2017/kuin/output_txt/eto.kn.txt) |
-| 13 | [KuinとC言語とのPolyglot](2016/kuin/src/polyglot.kn) · [出力](2016/kuin/output_txt/polyglot.kn.txt) | [ジュリア集合](2017/kuin/src/julia.kn) · [画像](2017/kuin/output_images/julia.kn.png) |
+| 13 | [KuinとC言語のPolyglot](2016/kuin/src/polyglot.kn) · [出力](2016/kuin/output_txt/polyglot.kn.txt) | [ジュリア集合](2017/kuin/src/julia.kn) · [画像](2017/kuin/output_images/julia.kn.png) |
 | 14 | [円周率](2016/kuin/src/pi.kn) · [出力](2016/kuin/output_txt/pi.kn.txt) | [数をジグザグに並べた行列](2017/kuin/src/zigzag_matrix.kn) · [出力](2017/kuin/output_txt/zigzag_matrix.kn.txt) |
 | 15 | [15パズル](2016/kuin/src/the15puzzle.kn) · [画像](2016/kuin/output_images/the15puzzle.kn.png) | [ハノイの塔](2017/kuin/src/hanoi.kn) · [出力](2017/kuin/output_txt/hanoi.kn.txt) |
 | 16 | [ランダムウォーク](2016/kuin/src/random_walk.kn) · [画像](2016/kuin/output_images/random_walk.kn.png) | [閏年判定](2017/kuin/src/leap_year.kn) · [出力](2017/kuin/output_txt/leap_year.kn.txt) |
