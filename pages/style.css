@@ -288,17 +288,14 @@ footer h2 { font-size: 1.15rem; margin: 1.25rem 0 .8rem; }
   line-height: 2;
 }
 .profile dt { color: #465c77; text-align: right; }
-.profile dd { margin: 0; }
+.profile dd { display: flex; flex-wrap: wrap; column-gap: .8em; margin: 0; }
 .profile a { display: inline-flex; align-items: last baseline; }
-.profile a:not(:last-child)::after { content: ","; color: #223652; display: inline-block; }
 @media (max-width: 48rem) {
   .profile { display: block; }
   .profile img { width: 36px; height: 36px; margin-right: .6rem; vertical-align: middle; }
   .profile > div { display: contents; }
   .profile strong { display: inline-block; vertical-align: middle; }
-  .profile a:not(:last-child)::after { content: none; }
   .profile .repo-owner { font-size: .8em; }
-  .profile dd { display: flex; flex-wrap: wrap; column-gap: .75rem; }
   .profile dl { font-size: .92rem; column-gap: .45rem; }
   .calendars { grid-template-columns: 1fr; gap: 1rem; }
   section h2 { padding-inline: .65rem; font-size: clamp(.94rem, 4.6vw, 1.2rem); }
