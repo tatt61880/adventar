@@ -85,9 +85,11 @@ function page(path, title, content, { image = icon, code = false } = {}) {
         <dl>
           <dt>X / Twitter:</dt>
           <dd>${newTab('https://twitter.com/tatt61880', '@tatt61880', true)}</dd>
+          <dt>Bluesky:</dt>
+          <dd>${newTab('https://bsky.app/profile/tatt61880.bsky.social', '<span>@tatt61880.<wbr>bsky.social</span>', true)}</dd>
           <dt>GitHub:</dt>
           <dd>${newTab('https://github.com/tatt61880', 'tatt61880', true)}
-            ${newTab('https://github.com/tatt61880/adventar', 'tatt61880/adventar')}
+            ${newTab('https://github.com/tatt61880/adventar', '<span><span class="repo-owner">tatt61880/</span><wbr>adventar</span>')}
             ${newTab('https://tatt61880.github.io/', 'Pagesトップ')}</dd>
         </dl>
       </div>
