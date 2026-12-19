@@ -72,9 +72,15 @@ function page(path, title, content, { image = icon, code = false } = {}) {
 </head>
 <body>
   <header><div class="bar">
-    <a href="${base}/"><img src="${base}/${icon}" width="44" height="44" alt="">Advent Calendar</a>
+    <a href="${base}/"><img src="${base}/${icon}" width="40" height="40" alt="">Advent Calendar</a>
     <a href="https://tatt61880.github.io/">Tatt の作品一覧</a>
   </div></header>
+  <script>
+    // 文字の拡大でヘッダーが折り返されても、移動先が隠れないようにする。
+    new ResizeObserver(([entry]) => {
+      document.documentElement.style.scrollPaddingTop = entry.target.offsetHeight + 'px';
+    }).observe(document.querySelector('header'));
+  </script>
   <main>${content}</main>
   <footer>
     <h2>このページの作者</h2>

@@ -149,7 +149,8 @@ function answerWithArrowKey(event) {
   // 履歴の切り替えやテキストの選択には通常の矢印キー操作を残す。
   if (event.target !== document.body && event.target !== yes && event.target !== no) return;
   const rect = question.getBoundingClientRect();
-  if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+  const visibleTop = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+  if (rect.bottom <= visibleTop || rect.top >= window.innerHeight) return;
 
   event.preventDefault();
   if (event.repeat) return;
