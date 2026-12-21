@@ -149,8 +149,13 @@ function answerWithArrowKey(event) {
   // 履歴の切り替えやテキストの選択には通常の矢印キー操作を残す。
   if (event.target !== document.body && event.target !== yes && event.target !== no) return;
   const rect = question.getBoundingClientRect();
-  const visibleTop = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
-  if (rect.bottom <= visibleTop || rect.top >= window.innerHeight) return;
+  // 固定ヘッダーやピンチ拡大で問題が一部でも隠れているときは回答しない。
+  const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+  const viewport = window.visualViewport;
+  const left = viewport?.offsetLeft ?? 0;
+  const top = viewport?.offsetTop ?? 0;
+  if (rect.top < Math.max(headerBottom, top) || rect.bottom > top + (viewport?.height ?? window.innerHeight)) return;
+  if (rect.left < left || rect.right > left + (viewport?.width ?? window.innerWidth)) return;
 
   event.preventDefault();
   if (event.repeat) return;
@@ -168,8 +173,10 @@ answers.addEventListener('keydown', (event) => {
 document.addEventListener('keydown', answerWithArrowKey);
 logs.addEventListener('change', showLatestResults);
 logs.addEventListener('click', (event) => {
-  // マウスで履歴を切り替えた後は、そのまま矢印キーで回答できるようにする。
-  if (event.target.matches('input:not(:focus-visible)')) event.target.blur();
+  // WebKitではラベルのクリック処理後にラジオボタンへフォーカスが移る。
+  // ラベルを押したときだけフォーカスを外し、キーボードでの履歴切り替えは妨げない。
+  const radio = event.target.control;
+  if (radio?.type === 'radio' && event.detail > 0) setTimeout(() => radio.blur(), 0);
 });
 start.addEventListener('click', () => startReview(mistakes));
 retry.addEventListener('click', () => startReview(review.mistakes));
