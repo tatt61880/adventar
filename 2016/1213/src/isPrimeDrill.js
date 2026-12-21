@@ -180,10 +180,11 @@ document.querySelector('.drill').addEventListener('focusin', (event) => {
   target.scrollIntoView({ block: 'nearest' });
 });
 logs.addEventListener('click', (event) => {
-  // WebKitではラベルのクリック処理後にラジオボタンへフォーカスが移る。
-  // ラベルを押したときだけフォーカスを外し、キーボードでの履歴切り替えは妨げない。
   const radio = event.target.control;
-  if (radio?.type === 'radio' && event.detail > 0) setTimeout(() => radio.blur(), 0);
+  if (radio?.type !== 'radio' || event.detail === 0) return;
+  // ラベルからは選択だけを切り替え、矢印キーは引き続き回答に使えるようにする。
+  event.preventDefault();
+  radio.click();
 });
 start.addEventListener('click', () => startReview(mistakes));
 retry.addEventListener('click', () => startReview(review.mistakes));
