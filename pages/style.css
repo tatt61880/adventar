@@ -228,13 +228,15 @@ article:has(.essay) { max-width: 46rem; }
 }
 .score { display: block; font-size: clamp(.85rem, 4.4vw, 1rem); }
 .answers[hidden] { display: none; }
-#review-progress {
+#review-progress:not([hidden]) {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
   padding: .2rem .55rem;
   border-radius: .4rem;
   background: #245d9b;
   color: white;
   font-size: .875rem;
-  vertical-align: .15em;
   white-space: nowrap;
 }
 #review-results { margin-top: .5rem; }
