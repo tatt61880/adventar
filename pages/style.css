@@ -289,26 +289,32 @@ article:has(.essay) { max-width: 46rem; }
 #by-number:not(:checked) ~ .number-logs { display: none; }
 footer { margin-block: 2rem; border-top: 1px solid #c6d8ed; }
 footer h2 { font-size: 1.15rem; margin: 1.25rem 0 .8rem; }
-.profile { display: flex; align-items: center; gap: 1.25rem; }
-.profile img { image-rendering: pixelated; }
-.profile dl {
+.profile {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  column-gap: .65rem;
-  margin: .25rem 0 0;
-  font-size: .96rem;
-  line-height: 2;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .375em 1em;
+  align-items: center;
 }
-.profile dt { color: #465c77; text-align: right; }
-.profile dd { display: flex; flex-wrap: wrap; column-gap: .8em; margin: 0; }
-.profile a { display: inline-flex; align-items: last baseline; }
+.profile-icon { grid-row: span 2; image-rendering: pixelated; }
+.profile-links { margin: 0; padding: 0; list-style: none; line-height: 1.5; }
+.profile-links li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .8em;
+  align-items: center;
+  padding-inline-start: 2em;
+}
+.profile-links a { display: inline-flex; align-items: center; max-width: 100%; }
+.profile-links a[rel~="me"] {
+  margin-inline-start: -2em;
+  max-width: calc(100% + 2em);
+  min-height: 2.25em;
+}
+.profile-links img { flex: none; width: 1em; height: 1em; margin-inline-end: 1em; object-fit: contain; }
 @media (max-width: 48rem) {
-  .profile { display: block; }
-  .profile img { width: 36px; height: 36px; margin-right: .6rem; vertical-align: middle; }
-  .profile > div { display: contents; }
-  .profile strong { display: inline-block; vertical-align: middle; }
-  .profile .repo-owner { font-size: .8em; }
-  .profile dl { font-size: .92rem; column-gap: .45rem; }
+  .profile { grid-template-columns: clamp(24px, 100% - 9em, 56px) minmax(0, 1fr); }
+  .profile-icon { grid-row: auto; width: 100%; height: auto; }
+  .profile-links { grid-column: 1 / -1; }
   .calendars { grid-template-columns: 1fr; gap: 1rem; }
   section h2 { padding-inline: .65rem; font-size: clamp(.94rem, 4.6vw, 1.2rem); }
   .jump { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1.25rem; }

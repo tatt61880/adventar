@@ -60,3 +60,7 @@ Kuin の作品名には上の表のリンク名を使います。[2016年の1日
 Kuinのコードの色付けには [kuin-web](https://github.com/tatt61880/kuin-web) の Ace を使います。読み込めない場合もコードは表示されます。
 
 旧サイト用の [adventar.php](adventar.php) は GitHub Pages では使いません。
+
+## 作者欄のロゴ
+
+[X](https://about.x.com/ja/who-we-are/brand-toolkit)、[Bluesky](https://bsky.social/about/support/icons)、[GitHub](https://brand.github.com/foundations/logo) のロゴの権利は各社に帰属します。

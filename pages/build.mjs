@@ -31,6 +31,9 @@ function asset(path) {
 const css = asset('pages/style.css');
 const highlight = asset('pages/highlight.js');
 const icon = '2016/1213/images/tatt61880.png';
+const xLogo = asset('pages/images/x.svg');
+const blueskyLogo = asset('pages/images/bluesky.svg');
+const githubLogo = asset('pages/images/github.svg');
 const drill = '2016/1213/src/isPrimeDrill.js';
 const drillScript = asset(drill);
 const calendars = ['2016/1213', '2016/tekka', '2016/kuin', '2017/kuin'];
@@ -50,6 +53,11 @@ function newTab(url, label, me = false) {
 
 function page(path, title, content, { image = icon, code = false } = {}) {
   const base = path ? path.split('/').map(() => '..').join('/') : '.';
+  function account(href, logo, service, label) {
+    const image = `<img src="${base}/${logo}" alt="${service}" title="${service}">`;
+    return newTab(href, `${image}<span>${label}</span>`, true);
+  }
+
   const url = site + (path ? path + '/' : '');
   const name = escape(title);
   const html = `<!doctype html>
@@ -85,20 +93,17 @@ function page(path, title, content, { image = icon, code = false } = {}) {
   <footer>
     <h2>このページの作者</h2>
     <div class="profile">
-      <img src="${base}/${icon}" width="64" height="64" alt="">
-      <div>
-        <strong>Tatt（たっと）</strong>
-        <dl>
-          <dt>X / Twitter:</dt>
-          <dd>${newTab('https://twitter.com/tatt61880', '@tatt61880', true)}</dd>
-          <dt>Bluesky:</dt>
-          <dd>${newTab('https://bsky.app/profile/tatt61880.bsky.social', '<span>@tatt61880.<wbr>bsky.social</span>', true)}</dd>
-          <dt>GitHub:</dt>
-          <dd>${newTab('https://github.com/tatt61880', 'tatt61880', true)}
-            ${newTab('https://github.com/tatt61880/adventar', '<span><span class="repo-owner">tatt61880/</span><wbr>adventar</span>')}
-            ${newTab('https://tatt61880.github.io/', 'Pagesトップ')}</dd>
-        </dl>
-      </div>
+      <img class="profile-icon" src="${base}/${icon}" width="56" height="56" alt="">
+      <strong>Tatt<wbr>（たっと）</strong>
+      <ul class="profile-links">
+        <li>${account('https://twitter.com/tatt61880', xLogo, 'X (Twitter)', '@tatt61880')}</li>
+        <li>${account('https://bsky.app/profile/tatt61880.bsky.social', blueskyLogo, 'Bluesky', '@tatt61880.<wbr>bsky.social')}</li>
+        <li>
+          ${account('https://github.com/tatt61880', githubLogo, 'GitHub', 'tatt61880')}
+          ${newTab('https://github.com/tatt61880/adventar', '<span>tatt61880/<wbr>adventar</span>')}
+          ${newTab('https://tatt61880.github.io/', 'Pagesトップ')}
+        </li>
+      </ul>
     </div>
   </footer>
 </body>
