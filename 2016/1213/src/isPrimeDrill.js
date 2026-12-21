@@ -172,6 +172,13 @@ answers.addEventListener('keydown', (event) => {
 });
 document.addEventListener('keydown', answerWithArrowKey);
 logs.addEventListener('change', showLatestResults);
+document.querySelector('.drill').addEventListener('focusin', (event) => {
+  const field = event.target;
+  if (!field.matches('input:focus-visible, textarea:focus-visible')) return;
+  // ラジオボタンは非表示なので、代わりにフォーカス枠が付くラベルを表示する。
+  const target = field.type === 'radio' ? field.labels[0] : field;
+  target.scrollIntoView({ block: 'nearest' });
+});
 logs.addEventListener('click', (event) => {
   // WebKitではラベルのクリック処理後にラジオボタンへフォーカスが移る。
   // ラベルを押したときだけフォーカスを外し、キーボードでの履歴切り替えは妨げない。
