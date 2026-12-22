@@ -25,14 +25,68 @@ function primeFactorizationNotation(num) {
   return factors.join(' × ');
 }
 
-function nextNumber() {
-  const lastCards = [1, 3, 7, 9, 11, 13];
+const lastCards = [1, 3, 7, 9, 11, 13];
+const suitNames = { s: 'スペード', h: 'ハート', d: 'ダイヤ', c: 'クラブ' };
+const rankNames = ['JOKER', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+
+// 同じ数を別の3枚で作れるため、出題時の札をそのまま復習にも使う。
+function deal(ranks) {
+  const cards = [];
+  for (const rank of ranks) {
+    const choices = Object.keys(suitNames).filter(
+      (suit) => !cards.some((card) => card.rank === rank && card.suit === suit),
+    );
+    const suit = rank === 0 ? '' : choices[Math.floor(Math.random() * choices.length)];
+    cards.push({ rank, suit });
+  }
+  return { num: Number(ranks.join('')), cards };
+}
+
+function nextHand() {
   const first = Math.floor(Math.random() * 13) + 1;
   const second = Math.floor(Math.random() * 14);
   const third = lastCards[Math.floor(Math.random() * lastCards.length)];
-  return Number(`${first}${second}${third}`);
+  return deal([first, second, third]);
 }
 
+// ランクとスートは上の定数から選ぶ。マークと絵札の原画は記事内の SVG を参照する。
+function playingCard({ rank, suit }) {
+  const name = rank === 0 ? 'ジョーカー' : suitNames[suit] + 'の' + rankNames[rank];
+  const turn = (art) => `<g transform="rotate(180 50 70)">${art}</g>`;
+  const mark = (x, y, scale = 1) =>
+    `<use href="#card-${suit}" transform="translate(${x} ${y}) scale(${scale})"/>`;
+  const corner = rank === 0
+    ? `<text x="10 10 10 10 10" y="17 31 45 59 73" text-anchor="middle" font-size="16" font-weight="bold">${rankNames[rank]}</text>`
+    : `<g transform="translate(13 0)">
+    <text y="24" text-anchor="middle" font-size="25" font-weight="bold" transform="scale(${rank === 10 ? 0.68 : 1} 1)">${rankNames[rank]}</text>
+    ${mark(0, 37, 0.77)}</g>`;
+  let face;
+  if (rank === 0) {
+    face = '<use href="#card-joker"/>';
+  } else if (rank === 1) {
+    face = mark(50, 70, 2.4);
+  } else if (rank >= 11) {
+    const direction = suit === 'c' || suit === 'd' ? 'translate(100 0) scale(-1 1)' : '';
+    const cloth = { s: '#de263f', h: '#265fc1', d: '#147466', c: '#b62c40' };
+    const portrait = `<use href="#card-${rankNames[rank]}" transform="${direction}" color="${cloth[suit]}"/>${mark(50, 63, 0.44)}`;
+    face = portrait + turn(portrait);
+  } else {
+    const columns = rank < 4 ? [50] : [33, 67];
+    const size = rank >= 9 ? 0.86 : 1;
+    const rows = rank < 6 ? [22, 118] : rank < 9 ? [22, 70, 118] : [22, 54, 86, 118];
+    face = columns.map((x) => rows.map((y) => mark(x, y, y > 70 ? -size : size)).join('')).join('');
+    if ([3, 5, 9].includes(rank)) face += mark(50, 70, size);
+    if (rank === 7 || rank === 8) face += mark(50, 46);
+    if (rank === 8) face += mark(50, 94, -1);
+    if (rank === 10) face += mark(50, 38, size) + mark(50, 102, -size);
+  }
+  const ink = suit === 'h' || suit === 'd' ? '#d51c36' : '#132035';
+  return `<svg class="playing-card" data-rank="${rank}" data-suit="${suit}" role="img" aria-label="${name}"
+    viewBox="0 0 100 140" fill="${ink}" font-family="Arial, sans-serif">
+    ${corner}${turn(corner)}${face}</svg>`;
+}
+
+const cardRow = document.getElementById('playing-cards');
 const question = document.getElementById('span-target-num');
 const score = document.getElementById('span-results');
 const yes = document.getElementById('button-yes');
@@ -45,28 +99,30 @@ const progress = document.getElementById('review-progress');
 const reviewScore = document.getElementById('review-score');
 const start = document.getElementById('start-review');
 const retry = document.getElementById('retry-review');
-const mistakes = new Set();
+const mistakes = new Map();
 const updatedLogs = new Set();
 const overall = { correct: 0, total: 0 };
 const byType = {
   prime: { correct: 0, total: 0 },
   composite: { correct: 0, total: 0 },
 };
-let targetNum = 1213;
+let practiceHand = deal([1, 2, 13]);
 let review = null;
 
-function currentNumber() {
-  return review ? review.numbers[review.total] : targetNum;
+function currentHand() {
+  return review ? review.hands[review.total] : practiceHand;
 }
 
 function showQuestion() {
-  const num = currentNumber();
-  const finished = num === undefined;
-  question.textContent = finished ? '復習完了！' : `「${num}」は、`;
+  const hand = currentHand();
+  const finished = hand === undefined;
+  cardRow.hidden = finished;
+  cardRow.innerHTML = finished ? '' : hand.cards.map(playingCard).join('');
+  question.textContent = finished ? '復習完了！' : `「${hand.num}」は、`;
   answers.hidden = finished;
   progress.hidden = !review || finished;
   if (!review) return;
-  if (!finished) progress.textContent = `復習 ${review.total + 1} / ${review.numbers.length}`;
+  if (!finished) progress.textContent = `復習 ${review.total + 1} / ${review.hands.length}`;
   retry.hidden = !finished || review.mistakes.length === 0;
   if (!retry.hidden) retry.textContent = `もう一度復習（${review.mistakes.length}問）`;
 }
@@ -82,14 +138,14 @@ function setReview(session) {
 }
 
 function startReview(missed) {
-  const numbers = [...missed];
-  for (let i = numbers.length - 1; i > 0; i--) {
+  const hands = [...missed];
+  for (let i = hands.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+    [hands[i], hands[j]] = [hands[j], hands[i]];
   }
   reviewScore.textContent = '回答数 0問';
   document.getElementById('review-results').value = '';
-  setReview({ numbers, correct: 0, total: 0, mistakes: [] });
+  setReview({ hands, correct: 0, total: 0, mistakes: [] });
 }
 
 function addResult(id, result) {
@@ -115,8 +171,9 @@ function recordAnswer(stats, correct) {
 }
 
 function judge(answer) {
-  const num = currentNumber();
-  if (num === undefined) return;
+  const hand = currentHand();
+  if (hand === undefined) return;
+  const { num } = hand;
   const prime = isPrime(num);
   const correct = answer === prime;
   const detail = prime ? 'is a prime number.' : `= ${primeFactorizationNotation(num)}`;
@@ -124,7 +181,7 @@ function judge(answer) {
   if (review) {
     addResult('review-results', result);
     reviewScore.textContent = `正答数 / 回答数 = ${recordAnswer(review, correct)}`;
-    if (!correct) review.mistakes.push(num);
+    if (!correct) review.mistakes.push(hand);
   } else {
     const byAnswer = correct ? 'correct-results' : 'incorrect-results';
     const type = prime ? 'prime' : 'composite';
@@ -132,11 +189,11 @@ function judge(answer) {
     score.textContent = `正答数 / 回答数 = ${recordAnswer(overall, correct)}`;
     document.getElementById(`${type}-score`).textContent = recordAnswer(byType[type], correct);
     if (!correct) {
-      mistakes.add(num);
+      mistakes.set(num, hand);
       start.disabled = false;
       start.textContent = `不正解を復習（${mistakes.size}問）`;
     }
-    targetNum = nextNumber();
+    practiceHand = nextHand();
   }
   showLatestResults();
   showQuestion();
@@ -186,7 +243,7 @@ logs.addEventListener('click', (event) => {
   event.preventDefault();
   radio.click();
 });
-start.addEventListener('click', () => startReview(mistakes));
+start.addEventListener('click', () => startReview(mistakes.values()));
 retry.addEventListener('click', () => startReview(review.mistakes));
 document.getElementById('end-review').addEventListener('click', () => setReview(null));
 yes.disabled = false;
