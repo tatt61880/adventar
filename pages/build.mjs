@@ -30,6 +30,7 @@ function asset(path) {
 
 const css = asset('pages/style.css');
 const highlight = asset('pages/highlight.js');
+const icons = asset('pages/icons.js');
 const icon = '2016/1213/images/tatt61880.png';
 const xLogo = asset('pages/images/x.svg');
 const blueskyLogo = asset('pages/images/bluesky.svg');
@@ -74,6 +75,7 @@ function page(path, title, content, { image = icon, code = false } = {}) {
   <meta property="og:site_name" content="Tatt Advent Calendar">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="${base}/${icon}">
+  <script defer src="${base}/${icons}"></script>
   <link rel="stylesheet" href="${base}/${css}">${code ? `
   <script defer src="https://tatt61880.github.io/kuin-web/src/ace-loader.js"></script>
   <script defer src="${base}/${highlight}"></script>` : ''}
@@ -93,7 +95,9 @@ function page(path, title, content, { image = icon, code = false } = {}) {
   <footer>
     <h2>このページの作者</h2>
     <div class="profile">
-      <img class="profile-icon" src="${base}/${icon}" width="56" height="56" alt="">
+      <button type="button" class="profile-icon" aria-label="作者アイコンのイルミネーションを再生" disabled>
+        <img src="${base}/${icon}" width="56" height="56" alt="">
+      </button>
       <strong>Tatt<wbr>（たっと）</strong>
       <ul class="profile-links">
         <li>${account('https://twitter.com/tatt61880', xLogo, 'X (Twitter)', '@tatt61880')}</li>
@@ -106,6 +110,7 @@ function page(path, title, content, { image = icon, code = false } = {}) {
       </ul>
     </div>
   </footer>
+  <dialog class="icon-show" aria-label="アニメーション（タップまたはEscで閉じる）"><canvas></canvas></dialog>
 </body>
 </html>
 `;
