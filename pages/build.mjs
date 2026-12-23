@@ -116,7 +116,9 @@ function page(path, title, content, { image = icon, code = false } = {}) {
       </ul>
     </div>
   </footer>
-  <dialog class="icon-show" aria-label="アニメーション（タップまたはEscで閉じる）"><canvas></canvas></dialog>
+  <dialog class="icon-show" aria-label="アニメーション">
+    <button type="button" aria-label="アニメーションを閉じる"><canvas aria-hidden="true"></canvas></button>
+  </dialog>
 </body>
 </html>
 `;
