@@ -59,6 +59,7 @@ function page(path, title, content, { image = icon, code = false } = {}) {
     return newTab(href, `${image}<span>${label}</span>`, true);
   }
 
+  const day = path ? (path.endsWith('/src') ? 15 : Number(path.split('/').at(-1))) : 25;
   const url = site + (path ? path + '/' : '');
   const name = escape(title);
   const html = `<!doctype html>
@@ -82,7 +83,12 @@ function page(path, title, content, { image = icon, code = false } = {}) {
 </head>
 <body>
   <header><div class="bar">
-    <a href="${base}/"><img src="${base}/${icon}" width="40" height="40" alt="">Advent Calendar</a>
+    <div class="calendar-title">
+      <button type="button" class="calendar-icon" data-day="${day}" aria-label="カレンダーの小窓を開くアニメーションを再生" aria-haspopup="dialog" disabled>
+        <img src="${base}/${icon}" width="40" height="40" alt="">
+      </button>
+      <a href="${base}/">Advent Calendar</a>
+    </div>
     <a href="https://tatt61880.github.io/">Tatt の作品一覧</a>
   </div></header>
   <script>

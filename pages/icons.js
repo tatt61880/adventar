@@ -167,5 +167,95 @@
     ctx.stroke();
   }
 
+  // 記事の掲載日を開く。目次は25日、素数判定ドリルのソースは記事と同じ15日。
+  const day = Number(document.querySelector('.calendar-icon').dataset.day);
+
+  function calendar(ctx, icon, t, amount, w, h) {
+    const edge = Math.min(t, 5.9 - t);
+    const reveal = ease((edge - 0.17) / 0.34);
+    const zoom = ease((edge - 1) / 0.92);
+    const open = ease((edge - 1.64) / 0.72);
+    const x = ((day - 1) % 5 - 2) * 50;
+    const y = (Math.floor((day - 1) / 5) - 2) * 50;
+    const scale = 1 + 2.72 * zoom;
+    const sky = ctx.createLinearGradient(0, -160, 0, 160);
+    sky.addColorStop(0, '#0b2442');
+    sky.addColorStop(1, '#285068');
+    ctx.globalAlpha = reveal;
+    ctx.fillStyle = sky;
+    ctx.fillRect(-w, -h, 2 * w, 2 * h);
+    for (let i = 0; i < 80; i++) {
+      ctx.fillStyle = i % 3 ? '#e4f7ff99' : '#fff5ce';
+      const size = i % 3 + 1;
+      ctx.fillRect(((i * 0.618) % 1 - 0.5) * w, (i * i * 19 + size * 13 * t) % (h + 4) - h / 2, size, size);
+    }
+
+    function box(cx, cy, side, r, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(cx - side / 2, cy - side / 2, side, side, r);
+      ctx.fill();
+    }
+    ctx.save();
+    ctx.scale(scale, scale);
+    ctx.translate(-zoom * x, -zoom * y);
+    box(0, 2, 267, 12, '#673d2c');
+    box(0, 0, 266, 12, '#edcd8b');
+    box(0, 0, 259, 9, '#fdf5de');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold 18px system-ui, sans-serif';
+    function door(n) {
+      box(0, 0, 44, 3, n === day ? '#b52339' : n % 2 ? '#236958' : '#942e3f');
+      ctx.lineWidth = 0.7;
+      ctx.strokeStyle = '#f1d494';
+      ctx.strokeRect(-19, -19, 38, 38);
+      ctx.fillStyle = '#fff8ca';
+      if (n === day) {
+        ctx.fillRect(-1, -17, 2, 4);
+        ctx.fillRect(-2, -16, 4, 2);
+        ctx.fillRect(14, -1, 2, 2);
+      }
+      ctx.fillText(n, 0, 1);
+    }
+    for (let n = 1; n <= 25; n++) {
+      if (n === day) continue;
+      ctx.save();
+      ctx.translate(((n - 1) % 5 - 2) * 50, (Math.floor((n - 1) / 5) - 2) * 50);
+      door(n);
+      ctx.restore();
+    }
+    ctx.translate(x, y);
+    box(0, 0, 46, 3, '#d19c43');
+    box(0, 0, 44, 2, '#172849');
+    ctx.save();
+    ctx.clip();
+    // 窓の内側から原画をのぞかせる。
+    const peek = ease((edge - 1.94) / 0.53);
+    ctx.translate(0, 44 * (1 - peek) + 2 + 1.2 * Math.sin(t * 6));
+    ctx.rotate(0.08 * Math.sin(t * 5));
+    ctx.translate(-24, -24);
+    ctx.clip(outline);
+    ctx.drawImage(icon, 0, 0, 48, 48);
+    ctx.restore();
+
+    // 左の蝶番を軸に扉を開く。90度を越えたら扉の内側を描く。
+    const angle = 2.06 * open;
+    const face = Math.cos(angle);
+    ctx.translate(-22, 0);
+    ctx.scale(face, 1);
+    ctx.translate(22, 0);
+    if (face >= 0) {
+      door(day);
+    } else {
+      box(0, 0, 44, 2, '#7e2432');
+      box(0, 0, 38, 1, '#a53841');
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1 - reveal;
+    ctx.drawImage(icon, -96, -96, 192, 192);
+  }
+
+  bind('.calendar-icon', 5.9, 2.74, calendar);
   bind('.profile-icon', 4.8, 3.2, illuminate);
 })();
