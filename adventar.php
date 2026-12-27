@@ -235,7 +235,7 @@ EOD;
   if($theme == "Kuin"){
     print <<< EOD
 <p style="color:#008888; font-size:0.8em">【記事中で紹介しているコードについて】<br>
-コンパイルが通らない場合など、不具合があれば、<a href="https://twitter.com/tatt61880">@tatt61880</a>まで連絡いただけると助かります。よろしくお願いいたします。</p><hr>
+コンパイルが通らない場合など、不具合があれば、<a href="https://x.com/tatt61880">@tatt61880</a>まで連絡いただけると助かります。よろしくお願いいたします。</p><hr>
 EOD;
 
   }
