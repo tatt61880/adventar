@@ -18,6 +18,7 @@ header {
   background: #c0cbff;
   border-bottom: 1px solid #9babe7;
 }
+header.is-scrolled { border-bottom-color: white; }
 .bar, main, footer { width: min(100% - 2rem, 60rem); margin: auto; }
 .bar, .calendar-title, .bar a, nav, section li a { display: flex; align-items: center; }
 .bar, nav { justify-content: space-between; }

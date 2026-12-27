@@ -92,10 +92,18 @@ function page(path, title, content, { image = icon, code = false } = {}) {
     <a href="https://tatt61880.github.io/">Tatt の作品一覧</a>
   </div></header>
   <script>
+    const header = document.querySelector('header');
+    function updateHeader() {
+      header.classList.toggle('is-scrolled', window.scrollY > 0);
+    }
+    updateHeader();
+    window.addEventListener('scroll', updateHeader);
+    window.addEventListener('pageshow', updateHeader);
+
     // 文字の拡大でヘッダーが折り返されても、移動先が隠れないようにする。
     new ResizeObserver(([entry]) => {
       document.documentElement.style.scrollPaddingTop = entry.target.offsetHeight + 'px';
-    }).observe(document.querySelector('header'));
+    }).observe(header);
   </script>
   <main>${content}</main>
   <footer>
