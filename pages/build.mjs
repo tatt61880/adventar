@@ -106,7 +106,7 @@ function page(path, title, content, { image = icon, code = false } = {}) {
       </button>
       <strong>Tatt<wbr>（たっと）</strong>
       <ul class="profile-links">
-        <li>${account('https://twitter.com/tatt61880', xLogo, 'X (Twitter)', '@tatt61880')}</li>
+        <li>${account('https://x.com/tatt61880', xLogo, 'X (Twitter)', '@tatt61880')}</li>
         <li>${account('https://bsky.app/profile/tatt61880.bsky.social', blueskyLogo, 'Bluesky', '@tatt61880.<wbr>bsky.social')}</li>
         <li>
           ${account('https://github.com/tatt61880', githubLogo, 'GitHub', 'tatt61880')}
