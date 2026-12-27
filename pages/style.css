@@ -354,6 +354,12 @@ footer h2 { font-size: 1.15rem; margin: 1.25rem 0 .8rem; }
   min-height: 2.25em;
 }
 .profile-links img { flex: none; width: 1em; height: 1em; margin-inline-end: 1em; object-fit: contain; }
+@media (forced-colors: active) {
+  .profile-links img {
+    forced-color-adjust: none;
+    background-color: #ffffff;
+  }
+}
 @media (max-width: 48rem) {
   .profile { grid-template-columns: clamp(24px, 100% - 9em, 56px) minmax(0, 1fr); }
   .profile-icon { grid-row: auto; width: 100%; height: auto; }
