@@ -29,6 +29,8 @@ function asset(path) {
 }
 
 const css = asset('pages/style.css');
+const breadcrumbsCss = asset('pages/breadcrumbs.css');
+const breadcrumbsScript = asset('pages/breadcrumbs.js');
 const highlight = asset('pages/highlight.js');
 const icons = asset('pages/icons.js');
 const icon = '2016/1213/images/tatt61880.png';
@@ -37,6 +39,14 @@ const blueskyLogo = asset('pages/images/bluesky.svg');
 const githubLogo = asset('pages/images/github.svg');
 const drill = '2016/1213/src/isPrimeDrill.js';
 const drillScript = asset(drill);
+const calendarTitle = 'アドベントカレンダー';
+const drillTitle = '素数判定ドリル';
+const shortTitles = new Map([
+  ['2016/1213/15', drillTitle],
+  ['2016/kuin/19', 'シェルピンスキーカーペット'],
+  ['2016/kuin/20', 'パラリンピックのエンブレム'],
+  ['2017/kuin/5', 'イージー碁 Ranka'],
+]);
 const calendars = ['2016/1213', '2016/tekka', '2016/kuin', '2017/kuin'];
 const titles = new Map([
   ['2016/1213/15', '素数大富豪用 素数判定ドリル'],
@@ -52,7 +62,19 @@ function newTab(url, label, me = false) {
   return `<a href="${url}" target="_blank" rel="${me ? 'me ' : ''}noopener noreferrer">${label}<span class="new-tab-icon">${linkIcon}</span></a>`;
 }
 
-function page(path, title, content, { image = icon, code = false } = {}) {
+function breadcrumbs(base, current, parent) {
+  const items = ['<a href="https://tatt61880.github.io/">トップ</a>'];
+  if (base !== '.') items.push(`<a href="${base}/">${calendarTitle}</a>`);
+  if (parent) items.push(`<a href="${parent.href}">${escape(parent.title)}</a>`);
+  items.push(`<span aria-current="page">${escape(current)}</span>`);
+  return `<nav class="breadcrumbs" aria-label="パンくず">
+      <ol>
+        ${items.map((item) => `<li>${item}</li>`).join('\n        ')}
+      </ol>
+    </nav>`;
+}
+
+function page(path, title, content, { image = icon, code = false, current = title, parent } = {}) {
   const base = path ? path.split('/').map(() => '..').join('/') : '.';
   function account(href, logo, service, label) {
     const image = `<img src="${base}/${logo}" alt="${service}" title="${service}">`;
@@ -77,6 +99,8 @@ function page(path, title, content, { image = icon, code = false } = {}) {
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="${base}/${icon}">
   <script defer src="${base}/${icons}"></script>
+  <link rel="stylesheet" href="${base}/${breadcrumbsCss}">${path ? `
+  <script defer src="${base}/${breadcrumbsScript}"></script>` : ''}
   <link rel="stylesheet" href="${base}/${css}">${code ? `
   <script defer src="https://tatt61880.github.io/kuin-web/src/ace-loader.js"></script>
   <script defer src="${base}/${highlight}"></script>` : ''}
@@ -89,7 +113,6 @@ function page(path, title, content, { image = icon, code = false } = {}) {
       </button>
       <a href="${base}/">Advent Calendar</a>
     </div>
-    <a href="https://tatt61880.github.io/">Tatt の作品一覧</a>
   </div></header>
   <script>
     const header = document.querySelector('header');
@@ -105,7 +128,8 @@ function page(path, title, content, { image = icon, code = false } = {}) {
       document.documentElement.style.scrollPaddingTop = entry.target.offsetHeight + 'px';
     }).observe(header);
   </script>
-  <main>${content}</main>
+  <main>
+    ${breadcrumbs(base, current, parent)}${content}</main>
   <footer>
     <h2>このページの作者</h2>
     <div class="profile">
@@ -146,7 +170,7 @@ function calendarInfo(dir) {
   return { dir, id, year, theme, label, files, heading };
 }
 
-function listing({ dir, id, theme, label, files, heading }) {
+function listing({ dir, id, theme, label, files, heading, year }) {
   const days = files.filter((s) => /^day\d+$/.test(s)).map((s) => Number(s.slice(3))).sort((a, b) => a - b);
   if (theme === 'Kuin' && (days.length !== 25 || days.some((day, i) => day !== i + 1))) {
     throw new Error(`${dir} の記事が不足しています`);
@@ -177,11 +201,13 @@ function listing({ dir, id, theme, label, files, heading }) {
       });
     const title = titles.get(source ?? path);
     if (!title || /###\w+\.kn(?:\.\w+)?###/.test(body)) throw new Error(`${path} の題名または埋め込みを確認してください`);
-    const nav = `<nav aria-label="記事の移動">
+    const nav = `<nav class="pagination" aria-label="記事の移動">
       ${days.includes(day - 1) ? `<a rel="prev" href="../${day - 1}/">← 前の日</a>` : '<span></span>'}
       <a href="../../../#${id}">目次</a>
       ${days.includes(day + 1) ? `<a rel="next" href="../${day + 1}/">次の日 →</a>` : '<span></span>'}
     </nav>`;
+    // 両年にある同名の作品には年を添える。
+    const current = title === '素数' ? `${title}（${year}年）` : shortTitles.get(path) ?? title;
     page(path, `${title}｜${label}・${day}日目`, `
     ${nav}
     <article>
@@ -189,7 +215,7 @@ function listing({ dir, id, theme, label, files, heading }) {
       <h1>${escape(title)}</h1>
       ${body}
     </article>
-    ${nav}`, { image, code: Boolean(source) });
+    ${nav}`, { image, code: Boolean(source), current });
     return `<li value="${day}"><a href="${path}/"><span>${String(day).padStart(2, '0')}</span>${escape(title)}</a></li>`;
   });
   return `<section id="${id}"><h2${id === 'prime-2016' ? ' id="other"' : ''}>${heading}</h2><ol>${links.join('\n')}</ol></section>`;
@@ -221,11 +247,13 @@ for (const dir of calendars) {
 }
 const info = calendars.map(calendarInfo);
 const jumps = info.map(({ id, theme, year }) => `<a href="#${id}">${theme} ${year}</a>`);
-page('', 'アドベントカレンダー', `
-    <h1>アドベントカレンダー</h1>
+page('', calendarTitle, `
+    <h1>${calendarTitle}</h1>
     <div class="jump">${jumps.join('')}</div>
     <div class="calendars">${info.map(listing).join('\n')}</div>`);
-page('2016/1213/src', '素数判定ドリルのソースコード', `
-    <a href="../15/">← 素数判定ドリルに戻る</a>
-    <h1>素数判定ドリル</h1>
-    ${block('./isPrimeDrill.js', 'isPrimeDrill.js', read(drill), 'javascript')}`);
+page('2016/1213/src', `${drillTitle}のソースコード`, `
+    <h1>${drillTitle}</h1>
+    ${block('./isPrimeDrill.js', 'isPrimeDrill.js', read(drill), 'javascript')}`, {
+  current: 'ソースコード',
+  parent: { href: '../15/', title: drillTitle },
+});

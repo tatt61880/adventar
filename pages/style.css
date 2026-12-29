@@ -20,8 +20,7 @@ header {
 }
 header.is-scrolled { border-bottom-color: white; }
 .bar, main, footer { width: min(100% - 2rem, 60rem); margin: auto; }
-.bar, .calendar-title, .bar a, nav, section li a { display: flex; align-items: center; }
-.bar, nav { justify-content: space-between; }
+.bar, .calendar-title, .bar a, .pagination, section li a { display: flex; align-items: center; }
 .bar { min-height: 40px; gap: .5rem; font-size: .9rem; line-height: 1.25; }
 .bar a { align-self: stretch; color: #183976; }
 .bar a:hover { color: #751f0d; }
@@ -36,7 +35,24 @@ header.is-scrolled { border-bottom-color: white; }
   text-decoration: none;
 }
 .bar img { display: block; image-rendering: pixelated; }
-main { isolation: isolate; padding-top: 1.5rem; }
+main { isolation: isolate; }
+main nav.breadcrumbs { inline-size: auto; max-inline-size: 100%; margin: 0; }
+.breadcrumbs li[hidden] { display: none; }
+.breadcrumbs ol.measuring { inline-size: max-content; }
+.breadcrumbs .measuring .toggle { position: absolute; }
+.breadcrumbs button {
+  min-width: 24px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  font: bold 1rem/1 system-ui, sans-serif;
+  color: #1956ae;
+  background: transparent;
+  cursor: pointer;
+}
+.breadcrumbs button:hover { background: #e0ebfc; }
+.breadcrumbs button:focus-visible { outline: 2px solid #154dba; outline-offset: 1px; }
 h1, h2, h3 { line-height: 1.45; text-wrap: pretty; }
 h1 { margin: 0 0 1.2rem; font-size: clamp(1.45rem, 4vw, 2rem); }
 .calendars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
@@ -100,11 +116,11 @@ section li span {
   text-decoration: none;
 }
 .jump a:hover { background: #e6f1ff; }
-nav { margin: auto; max-width: 48rem; }
-nav > * { flex: 1; }
-nav a { padding: .6rem 0; }
-nav a:nth-child(2), figure { text-align: center; }
-nav a:last-child { text-align: right; }
+.pagination { justify-content: space-between; margin: auto; max-width: 48rem; }
+.pagination > * { flex: 1; }
+.pagination a { padding: .6rem 0; }
+.pagination a:nth-child(2), figure { text-align: center; }
+.pagination a:last-child { text-align: right; }
 article {
   background: white;
   border: 1px solid #d2dfed;
@@ -245,6 +261,7 @@ article:has(.essay) { max-width: 46rem; }
   }
 }
 @media (max-width: 360px) {
+  .breadcrumbs li + li::before { margin-inline: 1px 4px; }
   .answers button { padding-inline: 10px; }
 }
 .score { display: block; font-size: clamp(.85rem, 4.4vw, 1rem); }
@@ -371,7 +388,5 @@ footer h2 { font-size: 1.15rem; margin: 1.25rem 0 .8rem; }
   .jump a { padding: .42rem .1rem; font-size: clamp(.85rem, 4vw, 1rem); }
   .bar, main, footer { width: calc(100% - 1.25rem); }
   footer { padding-inline-start: calc(1em - .625rem); }
-  .bar > a:last-child { font-size: .8rem; }
   section li a { padding-inline: .65rem; gap: .55rem; }
-  main { padding-top: .9rem; }
 }

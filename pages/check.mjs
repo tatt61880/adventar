@@ -14,6 +14,15 @@ const articles = new Set();
 for (const [file, html] of pages) {
   const url = new URL(file, site);
   const markup = html.replace(/<!--[\s\S]*?-->/g, '');
+  const trail = markup.match(/<nav class="breadcrumbs"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert(trail, file);
+  const expected = [site.origin + '/'];
+  if (file !== 'index.html') expected.push(site.href);
+  if (file === '2016/1213/src/index.html') expected.push(site.href + '2016/1213/15/');
+  const links = [...trail.matchAll(/href="([^"]+)"/g)].map(([, ref]) => new URL(ref, url).href);
+  assert.deepEqual(links, expected, file);
+  assert.match(trail, /<span aria-current="page">[^<]+<\/span><\/li>\s*<\/ol>/, file);
+
   for (const [, ref] of markup.matchAll(/<[a-z][^>]*?\s(?:href|src)="([^"]+)"/gi)) {
     const target = new URL(ref, url);
     if (!target.href.startsWith(site.href)) continue;
