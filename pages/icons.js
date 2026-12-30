@@ -13,7 +13,8 @@
 
   function bind(selector, duration, still, draw) {
     const button = document.querySelector(selector);
-    const icon = button.querySelector('img');
+    const graphic = button.querySelector('img, svg');
+    const icon = button.querySelector('img') ?? document.querySelector('.bar img');
     if (icon.naturalWidth) button.disabled = false;
     else icon.addEventListener('load', () => { button.disabled = false; }, { once: true });
     button.addEventListener('click', (clickEvent) => {
@@ -21,7 +22,7 @@
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
       const controller = new AbortController();
       const { signal } = controller;
-      const rect = icon.getBoundingClientRect();
+      const rect = graphic.getBoundingClientRect();
       dialog.classList.toggle('from-pointer', clickEvent.detail > 0);
       dialog.showModal();
       const w = canvas.clientWidth;
@@ -30,13 +31,13 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       const scale = Math.min(w / 320, h / 300, 2.6);
-      icon.style.visibility = 'hidden';
+      graphic.style.visibility = 'hidden';
       let raf, timer;
       function stop() {
         controller.abort();
         cancelAnimationFrame(raf);
         clearTimeout(timer);
-        icon.style.removeProperty('visibility');
+        graphic.style.removeProperty('visibility');
         dialog.close();
         canvas.width = 0;
       }

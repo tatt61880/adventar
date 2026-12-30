@@ -23,12 +23,23 @@ header.is-scrolled { border-bottom-color: white; }
 .bar, .calendar-title, .bar a, .pagination, section li a { display: flex; align-items: center; }
 .bar { min-height: 40px; gap: .5rem; font-size: .9rem; line-height: 1.25; }
 .bar a { align-self: stretch; color: #183976; }
-.bar a:hover { color: #751f0d; }
+.bar a[href]:hover { color: #751f0d; }
 .bar a:focus-visible { outline-offset: -3px; }
 .calendar-title { align-self: stretch; gap: .55rem; }
 .calendar-icon { padding: 0; border: 0; outline-offset: -3px; background: transparent; }
 .calendar-icon:enabled { cursor: pointer; }
-.calendar-title a {
+main .calendar-icon {
+  float: right;
+  margin-left: .5rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: #15599b;
+  background: #e6f1ff;
+  border-radius: 50%;
+}
+main .calendar-icon svg { display: block; margin: auto; }
+main .calendar-icon:hover { background: #d4e5fa; }
+.calendar-title .page-title {
   font-size: clamp(1rem, 4.5vw, 1.3rem);
   font-weight: 750;
   color: #000055;
@@ -129,6 +140,7 @@ article {
   padding: clamp(1rem, 4vw, 2rem);
 }
 .date { font-size: .92rem; color: #536981; margin-bottom: .35rem; }
+.date .day { display: inline-block; }
 article h2 { padding-left: .6rem; border-left: .3rem solid #81b1df; font-size: 1.32rem; }
 article h3 { font-size: 1.1rem; }
 article img { max-width: 100%; height: auto; }

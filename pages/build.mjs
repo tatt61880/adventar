@@ -74,6 +74,13 @@ function breadcrumbs(base, current, parent) {
     </nav>`;
 }
 
+function playCalendar(day) {
+  const label = `${day}日目の小窓を開くアニメーションを再生`;
+  return `<button type="button" class="calendar-icon" data-day="${day}" aria-label="${label}" title="${label}" aria-haspopup="dialog" disabled>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2L14 8L4 14Z"/></svg>
+      </button>`;
+}
+
 function page(path, title, content, { image = icon, code = false, current = title, parent } = {}) {
   const base = path ? path.split('/').map(() => '..').join('/') : '.';
   function account(href, logo, service, label) {
@@ -81,7 +88,12 @@ function page(path, title, content, { image = icon, code = false, current = titl
     return newTab(href, `${image}<span>${label}</span>`, true);
   }
 
-  const day = path ? (path.endsWith('/src') ? 15 : Number(path.split('/').at(-1))) : 25;
+  const logo = `<img src="${base}/${icon}" width="40" height="40" alt="">`;
+  const headerIcon = path
+    ? `<a href="${base}/" aria-label="アドベントカレンダーの目次に戻る">${logo}</a>`
+    : `<button type="button" class="calendar-icon" data-day="25" aria-label="カレンダーの小窓を開くアニメーションを再生" aria-haspopup="dialog" disabled>
+        ${logo}
+      </button>`;
   const url = site + (path ? path + '/' : '');
   const name = escape(title);
   const html = `<!doctype html>
@@ -108,20 +120,31 @@ function page(path, title, content, { image = icon, code = false, current = titl
 <body>
   <header><div class="bar">
     <div class="calendar-title">
-      <button type="button" class="calendar-icon" data-day="${day}" aria-label="カレンダーの小窓を開くアニメーションを再生" aria-haspopup="dialog" disabled>
-        <img src="${base}/${icon}" width="40" height="40" alt="">
-      </button>
-      <a href="${base}/">Advent Calendar</a>
+      ${headerIcon}
+      <a class="page-title">Advent Calendar</a>
     </div>
   </div></header>
   <script>
     const header = document.querySelector('header');
+    const pageTitle = header.querySelector('.page-title');
     function updateHeader() {
-      header.classList.toggle('is-scrolled', window.scrollY > 0);
+      const scrolled = window.scrollY > 0;
+      header.classList.toggle('is-scrolled', scrolled);
+      pageTitle.toggleAttribute('href', scrolled);
     }
     updateHeader();
     window.addEventListener('scroll', updateHeader);
     window.addEventListener('pageshow', updateHeader);
+    pageTitle.addEventListener('click', (event) => {
+      if (!pageTitle.hasAttribute('href') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash) {
+        const url = new URL(location.href);
+        url.hash = '';
+        history.replaceState(history.state, '', url);
+      }
+      window.scrollTo({ top: 0 });
+    });
 
     // 文字の拡大でヘッダーが折り返されても、移動先が隠れないようにする。
     new ResizeObserver(([entry]) => {
@@ -211,7 +234,8 @@ function listing({ dir, id, theme, label, files, heading, year }) {
     page(path, `${title}｜${label}・${day}日目`, `
     ${nav}
     <article>
-      <div class="date">${heading} · ${day}日目</div>
+      ${playCalendar(day)}
+      <div class="date">${heading} <span class="day">· ${day}日目</span></div>
       <h1>${escape(title)}</h1>
       ${body}
     </article>
@@ -252,6 +276,7 @@ page('', calendarTitle, `
     <div class="jump">${jumps.join('')}</div>
     <div class="calendars">${info.map(listing).join('\n')}</div>`);
 page('2016/1213/src', `${drillTitle}のソースコード`, `
+    ${playCalendar(15)}
     <h1>${drillTitle}</h1>
     ${block('./isPrimeDrill.js', 'isPrimeDrill.js', read(drill), 'javascript')}`, {
   current: 'ソースコード',
