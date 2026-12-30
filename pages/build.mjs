@@ -166,7 +166,6 @@ function page(path, title, content, { image = icon, code = false, current = titl
         <li>
           ${account('https://github.com/tatt61880', githubLogo, 'GitHub', 'tatt61880')}
           ${newTab('https://github.com/tatt61880/adventar', '<span>tatt61880/<wbr>adventar</span>')}
-          ${newTab('https://tatt61880.github.io/', 'Pagesトップ')}
         </li>
       </ul>
     </div>
