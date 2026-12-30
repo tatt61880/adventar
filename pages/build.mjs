@@ -134,7 +134,7 @@ function page(path, title, content, { image = icon, code = false, current = titl
     <h2>このページの作者</h2>
     <div class="profile">
       <button type="button" class="profile-icon" aria-label="作者アイコンのイルミネーションを再生" disabled>
-        <img src="${base}/${icon}" width="56" height="56" alt="">
+        <img src="${base}/${icon}" width="96" height="96" alt="">
       </button>
       <strong>Tatt<wbr>（たっと）</strong>
       <ul class="profile-links">
