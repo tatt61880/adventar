@@ -14,6 +14,9 @@ const articles = new Set();
 for (const [file, html] of pages) {
   const url = new URL(file, site);
   const markup = html.replace(/<!--[\s\S]*?-->/g, '');
+  const description = markup.match(/<meta name="description" content="([^"]+)">/)?.[1];
+  assert(description?.trim(), file);
+  assert.equal(markup.match(/<meta property="og:description" content="([^"]+)">/)?.[1], description, file);
   const trail = markup.match(/<nav class="breadcrumbs"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert(trail, file);
   const expected = [site.origin + '/'];

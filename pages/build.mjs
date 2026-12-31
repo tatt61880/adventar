@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import hljs from 'highlight.js/lib/core';
 import javascript from 'highlight.js/lib/languages/javascript';
 
+import { descriptions } from './descriptions.mjs';
+
 hljs.registerLanguage('javascript', javascript);
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -96,14 +98,18 @@ function page(path, title, content, { image = icon, code = false, current = titl
       </button>`;
   const url = site + (path ? path + '/' : '');
   const name = escape(title);
+  if (!descriptions[path]) throw new Error(`${url} の説明文がありません`);
+  const description = escape(descriptions[path]);
   const html = `<!doctype html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${name} | Tatt</title>
+  <meta name="description" content="${description}">
   <link rel="canonical" href="${url}">
   <meta property="og:title" content="${name}">
+  <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
   <meta property="og:type" content="${path ? 'article' : 'website'}">
   <meta property="og:image" content="${site}${image}">
