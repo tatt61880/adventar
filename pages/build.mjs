@@ -60,7 +60,8 @@ for (const [, title, path] of read('README.md').matchAll(/\[([^\]\n]+)\]\((\d{4}
 }
 
 function newTab(url, label, me = false) {
-  const linkIcon = '<svg role="img" aria-label="（別タブで開く）" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3H2v11h11V9M6 10l8-8M8 2h6v6"/></svg>';
+  const linkIcon =
+    '<svg role="img" aria-label="（別タブで開く）" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3H2v11h11V9M6 10l8-8M8 2h6v6"/></svg>';
   return `<a href="${url}" target="_blank" rel="${me ? 'me ' : ''}noopener noreferrer">${label}<span class="new-tab-icon">${linkIcon}</span></a>`;
 }
 
@@ -84,7 +85,12 @@ function playCalendar(day) {
 }
 
 function page(path, title, content, { image = icon, code = false, current = title, parent } = {}) {
-  const base = path ? path.split('/').map(() => '..').join('/') : '.';
+  const base = path
+    ? path
+        .split('/')
+        .map(() => '..')
+        .join('/')
+    : '.';
   function account(href, logo, service, label) {
     const image = `<img src="${base}/${logo}" alt="${service}" title="${service}">`;
     return newTab(href, `${image}<span>${label}</span>`, true);
@@ -117,11 +123,19 @@ function page(path, title, content, { image = icon, code = false, current = titl
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="${base}/${icon}">
   <script defer src="${base}/${icons}"></script>
-  <link rel="stylesheet" href="${base}/${breadcrumbsCss}">${path ? `
-  <script defer src="${base}/${breadcrumbsScript}"></script>` : ''}
-  <link rel="stylesheet" href="${base}/${css}">${code ? `
+  <link rel="stylesheet" href="${base}/${breadcrumbsCss}">${
+    path
+      ? `
+  <script defer src="${base}/${breadcrumbsScript}"></script>`
+      : ''
+  }
+  <link rel="stylesheet" href="${base}/${css}">${
+    code
+      ? `
   <script defer src="https://tatt61880.github.io/kuin-web/src/ace-loader.js"></script>
-  <script defer src="${base}/${highlight}"></script>` : ''}
+  <script defer src="${base}/${highlight}"></script>`
+      : ''
+  }
 </head>
 <body>
   <header><div class="bar">
@@ -190,16 +204,17 @@ function calendarInfo(dir) {
   const theme = read(dir + '/theme.dat').trim();
   const label = `${theme} Advent Calendar ${year}`;
   const files = readdirSync(join(root, dir));
-  const url = files.includes('adventar_id.dat')
-    ? `https://adventar.org/calendars/${read(dir + '/adventar_id.dat').trim()}`
-    : null;
+  const url = files.includes('adventar_id.dat') ? `https://adventar.org/calendars/${read(dir + '/adventar_id.dat').trim()}` : null;
   const id = (dir === '2016/1213' ? 'prime' : dir.split('/')[1]) + '-' + year;
   const heading = url ? newTab(url, label) : label;
   return { dir, id, year, theme, label, files, heading };
 }
 
 function listing({ dir, id, theme, label, files, heading, year }) {
-  const days = files.filter((s) => /^day\d+$/.test(s)).map((s) => Number(s.slice(3))).sort((a, b) => a - b);
+  const days = files
+    .filter((s) => /^day\d+$/.test(s))
+    .map((s) => Number(s.slice(3)))
+    .sort((a, b) => a - b);
   if (theme === 'Kuin' && (days.length !== 25 || days.some((day, i) => day !== i + 1))) {
     throw new Error(`${dir} の記事が不足しています`);
   }
@@ -235,8 +250,11 @@ function listing({ dir, id, theme, label, files, heading, year }) {
       ${days.includes(day + 1) ? `<a rel="next" href="../${day + 1}/">次の日 →</a>` : '<span></span>'}
     </nav>`;
     // 両年にある同名の作品には年を添える。
-    const current = title === '素数' ? `${title}（${year}年）` : shortTitles.get(path) ?? title;
-    page(path, `${title}｜${label}・${day}日目`, `
+    const current = title === '素数' ? `${title}（${year}年）` : (shortTitles.get(path) ?? title);
+    page(
+      path,
+      `${title}｜${label}・${day}日目`,
+      `
     ${nav}
     <article>
       ${playCalendar(day)}
@@ -244,7 +262,9 @@ function listing({ dir, id, theme, label, files, heading, year }) {
       <h1>${escape(title)}</h1>
       ${body}
     </article>
-    ${nav}`, { image, code: Boolean(source), current });
+    ${nav}`,
+      { image, code: Boolean(source), current },
+    );
     return `<li value="${day}"><a href="${path}/"><span>${String(day).padStart(2, '0')}</span>${escape(title)}</a></li>`;
   });
   return `<section id="${id}"><h2${id === 'prime-2016' ? ' id="other"' : ''}>${heading}</h2><ol>${links.join('\n')}</ol></section>`;
@@ -254,8 +274,9 @@ function block(href, label, text, language = '') {
   let value = text ? escape(text) : '（空のファイル）';
   if (language === 'javascript') {
     // 折り返しても行番号がずれないよう、各行の先頭に番号用の要素を置く。
-    value = hljs.highlight(text, { language }).value
-      .split('\n')
+    value = hljs
+      .highlight(text, { language })
+      .value.split('\n')
       .map((line, i, lines) => {
         if (!line && i === lines.length - 1) return '';
         return `<span class="line-number" aria-hidden="true" data-line="${i + 1}"></span>${line}`;
@@ -276,14 +297,23 @@ for (const dir of calendars) {
 }
 const info = calendars.map(calendarInfo);
 const jumps = info.map(({ id, theme, year }) => `<a href="#${id}">${theme} ${year}</a>`);
-page('', calendarTitle, `
+page(
+  '',
+  calendarTitle,
+  `
     <h1>${calendarTitle}</h1>
     <div class="jump">${jumps.join('')}</div>
-    <div class="calendars">${info.map(listing).join('\n')}</div>`);
-page('2016/1213/src', `${drillTitle}のソースコード`, `
+    <div class="calendars">${info.map(listing).join('\n')}</div>`,
+);
+page(
+  '2016/1213/src',
+  `${drillTitle}のソースコード`,
+  `
     ${playCalendar(15)}
     <h1>${drillTitle}</h1>
-    ${block('./isPrimeDrill.js', 'isPrimeDrill.js', read(drill), 'javascript')}`, {
-  current: 'ソースコード',
-  parent: { href: '../15/', title: drillTitle },
-});
+    ${block('./isPrimeDrill.js', 'isPrimeDrill.js', read(drill), 'javascript')}`,
+  {
+    current: 'ソースコード',
+    parent: { href: '../15/', title: drillTitle },
+  },
+);

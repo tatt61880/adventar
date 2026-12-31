@@ -49,13 +49,17 @@
 
 ```
 npm ci --ignore-scripts
-node pages/build.mjs
-node pages/check.mjs
+npm run lint:check
 ```
+
+`npm run lint:check` は `pages/` のスクリプトと CSS を検査した後、`npm test` を実行し、生成した HTML を検証します。GitHub Actions では、すべての検査に合格した場合だけ GitHub Pages に公開します。
+`npm test` は `dist/` にページを生成し、記事数、説明文、パンくず、内部リンクを確認します。
+スクリプトと CSS の自動修正・整形も行う場合は `npm run lint`、ページの生成だけなら `npm run build` を使います。
 
 `dist/` をローカルの Web サーバーで配信してください。例えば Python 3 があれば `python -m http.server 8000 --directory dist` で [目次](http://localhost:8000/) を開けます。
 
 Kuin の作品名には上の表のリンク名を使います。[2016年の1日目の原稿](2016/kuin/day1/index.html) なら、本文の `###hello.kn###` に [hello.kn](2016/kuin/src/hello.kn) の内容を埋め込み、`dist/2016/kuin/1/index.html` を生成します。
+検索結果と共有カードの説明文は [pages/descriptions.mjs](pages/descriptions.mjs) で公開先のパスごとに指定します。
 素数判定ドリルのJavaScriptは、HTMLの生成時に highlight.js で色付けします。
 Kuinのコードの色付けには [kuin-web](https://github.com/tatt61880/kuin-web) の Ace を使います。読み込めない場合もコードは表示されます。
 

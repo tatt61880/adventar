@@ -1,0 +1,57 @@
+const js = require('@eslint/js');
+const eslintConfigPrettier = require('eslint-config-prettier/flat');
+const globals = require('globals');
+
+module.exports = [
+  js.configs.recommended,
+  {
+    files: ['eslint.config.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'commonjs',
+      globals: globals.node,
+    },
+  },
+  {
+    files: ['pages/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: globals.node,
+    },
+  },
+  {
+    files: ['pages/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'script',
+      globals: globals.browser,
+    },
+    rules: {
+      'arrow-body-style': ['error', 'as-needed'],
+      camelcase: 'error',
+      'dot-notation': 'error',
+      eqeqeq: 'error',
+      'new-cap': 'error',
+      'no-console': 'off',
+      'no-constant-condition': ['error', { checkLoops: false }],
+      'no-empty': ['error', { allowEmptyCatch: true }],
+      'no-implicit-coercion': 'error',
+      'no-implicit-globals': 'error',
+      'no-invalid-this': 'error',
+      'no-multi-str': 'error',
+      'no-new': 'error',
+      'no-octal': 'error',
+      'no-param-reassign': 'error',
+      'no-undef-init': 'error',
+      'no-underscore-dangle': 'error',
+      'no-unneeded-ternary': 'error',
+      'no-unused-private-class-members': 'error',
+      'no-useless-escape': 'error',
+      'no-var': 'error',
+      'object-shorthand': 'error',
+      'prefer-const': 'error',
+    },
+  },
+  { ...eslintConfigPrettier, files: ['pages/*.js'] },
+];

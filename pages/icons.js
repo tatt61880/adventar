@@ -16,7 +16,14 @@
     const graphic = button.querySelector('img, svg');
     const icon = button.querySelector('img') ?? document.querySelector('.bar img');
     if (icon.naturalWidth) button.disabled = false;
-    else icon.addEventListener('load', () => { button.disabled = false; }, { once: true });
+    else
+      icon.addEventListener(
+        'load',
+        () => {
+          button.disabled = false;
+        },
+        { once: true },
+      );
     button.addEventListener('click', (clickEvent) => {
       if (dialog.open) return;
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -42,13 +49,21 @@
         canvas.width = 0;
       }
       for (const type of ['click', 'cancel']) dialog.addEventListener(type, stop, { signal });
-      dialog.addEventListener('keydown', (event) => {
-        if (event.key === 'Tab') stop();
-      }, { signal });
+      dialog.addEventListener(
+        'keydown',
+        (event) => {
+          if (event.key === 'Tab') stop();
+        },
+        { signal },
+      );
       const { scrollX, scrollY } = window;
-      window.addEventListener('scroll', () => {
-        if (scrollX !== window.scrollX || scrollY !== window.scrollY) stop();
-      }, { signal });
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (scrollX !== window.scrollX || scrollY !== window.scrollY) stop();
+        },
+        { signal },
+      );
       for (const type of ['pagehide', 'orientationchange', 'resize']) window.addEventListener(type, stop, { signal });
       document.addEventListener('visibilitychange', stop, { signal });
       motion.addEventListener('change', stop, { signal });
@@ -58,9 +73,9 @@
         const t = motion.matches ? still : Math.max(0, now - start) / 1000;
         if (t >= duration) return stop();
         const amount = ease(Math.min(t, duration - t) / 0.56);
-        const size = rect.width / 192 * (1 - amount) + scale * amount;
-        const x = (rect.left + rect.width / 2) * (1 - amount) + w / 2 * amount;
-        const y = (rect.top + rect.height / 2) * (1 - amount) + h / 2 * amount;
+        const size = (rect.width / 192) * (1 - amount) + scale * amount;
+        const x = (rect.left + rect.width / 2) * (1 - amount) + (w / 2) * amount;
+        const y = (rect.top + rect.height / 2) * (1 - amount) + (h / 2) * amount;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.save();
         ctx.scale(dpr, dpr);
@@ -77,10 +92,17 @@
   }
 
   // 原画の48×48ドットの輪郭。余白だけを夜空に置き換え、左右で見切れた球を補う。
-  const outline = new Path2D('M1 11H6V10H9V9H10V8H11V7H14V8H15V9H21V7H22V6H23V5H26V6H27V7H28V8H33V7H34V6H35V5H36V4H39V5H40V6H41V9H43V10H45V11H47V26H42V27H35V31H36V33H37V35H38V37H39V39H38V40H36V39H35V41H34V42H35V43H36V45H30V44H29V42H23V43H24V44H25V46H19V45H18V41H17V42H15V41H14V39H15V30H10V29H8V28H6V27H4V26H2V25H1Z');
+  const outline = new Path2D(
+    'M1 11H6V10H9V9H10V8H11V7H14V8H15V9H21V7H22V6H23V5H26V6H27V7H28V8H33V7H34V6H35V5H36V4H39V5H40V6H41V9H43V10H45V11H47V26H42V27H35V31H36V33H37V35H38V37H39V39H38V40H36V39H35V41H34V42H35V43H36V45H30V44H29V42H23V43H24V44H25V46H19V45H18V41H17V42H15V41H14V39H15V30H10V29H8V28H6V27H4V26H2V25H1Z',
+  );
   const lights = [
-    [-58, 58, '#ed6ff2'], [-90, 46, '#ffe8a7'], [-46, -54, '#6ff45a'],
-    [2, -62, '#579fff'], [54, -66, '#ff697c'], [70, 30, '#ffad30'], [90, 58, '#4ee9ff'],
+    [-58, 58, '#ed6ff2'],
+    [-90, 46, '#ffe8a7'],
+    [-46, -54, '#6ff45a'],
+    [2, -62, '#579fff'],
+    [54, -66, '#ff697c'],
+    [70, 30, '#ffad30'],
+    [90, 58, '#4ee9ff'],
   ];
 
   function glow(x, y, color, radius) {
@@ -102,10 +124,10 @@
     ctx.fillRect(-w, -h, 2 * w, 2 * h);
     ctx.fillStyle = '#f8f8ff';
     for (let i = 0; i < 90; i++) {
-      const side = 1 + i % 3;
+      const side = 1 + (i % 3);
       ctx.globalAlpha = night * (0.52 + 0.28 * Math.sin(i + t * 2));
-      const x = ((i * 0.618) % 1 - 0.5) * w + 5 * Math.sin(i + t);
-      const y = (i * i * 17 + side * t * 9) % (h + 4) - h / 2;
+      const x = (((i * 0.618) % 1) - 0.5) * w + 5 * Math.sin(i + t);
+      const y = ((i * i * 17 + side * t * 9) % (h + 4)) - h / 2;
       ctx.fillRect(x, y, side, side);
     }
     ctx.translate(0, amount * 22);
@@ -160,7 +182,7 @@
     ctx.lineJoin = 'round';
     ctx.beginPath();
     for (let i = 0; i < 10; i++) {
-      const a = i * Math.PI / 5;
+      const a = (i * Math.PI) / 5;
       const r = i % 2 ? 11 : 24;
       ctx.lineTo(r * Math.sin(a), -r * Math.cos(a));
     }
@@ -177,7 +199,7 @@
     const reveal = ease((edge - 0.17) / 0.34);
     const zoom = ease((edge - 1) / 0.92);
     const open = ease((edge - 1.64) / 0.72);
-    const x = ((day - 1) % 5 - 2) * 50;
+    const x = (((day - 1) % 5) - 2) * 50;
     const y = (Math.floor((day - 1) / 5) - 2) * 50;
     const scale = 1 + 2.72 * zoom;
     const sky = ctx.createLinearGradient(0, -160, 0, 160);
@@ -188,8 +210,8 @@
     ctx.fillRect(-w, -h, 2 * w, 2 * h);
     for (let i = 0; i < 80; i++) {
       ctx.fillStyle = i % 3 ? '#e4f7ff99' : '#fff5ce';
-      const size = i % 3 + 1;
-      ctx.fillRect(((i * 0.618) % 1 - 0.5) * w, (i * i * 19 + size * 13 * t) % (h + 4) - h / 2, size, size);
+      const size = (i % 3) + 1;
+      ctx.fillRect((((i * 0.618) % 1) - 0.5) * w, ((i * i * 19 + size * 13 * t) % (h + 4)) - h / 2, size, size);
     }
 
     function box(cx, cy, side, r, color) {
@@ -223,7 +245,7 @@
     for (let n = 1; n <= 25; n++) {
       if (n === day) continue;
       ctx.save();
-      ctx.translate(((n - 1) % 5 - 2) * 50, (Math.floor((n - 1) / 5) - 2) * 50);
+      ctx.translate((((n - 1) % 5) - 2) * 50, (Math.floor((n - 1) / 5) - 2) * 50);
       door(n);
       ctx.restore();
     }
