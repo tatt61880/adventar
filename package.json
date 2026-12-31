@@ -1,6 +1,7 @@
 {
   "name": "adventar",
   "private": true,
+  "homepage": "https://tatt61880.github.io/adventar/",
   "devDependencies": {
     "highlight.js": "11.12.0"
   }
