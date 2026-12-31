@@ -35,6 +35,7 @@ const breadcrumbsCss = asset('pages/breadcrumbs.css');
 const breadcrumbsScript = asset('pages/breadcrumbs.js');
 const highlight = asset('pages/highlight.js');
 const icons = asset('pages/icons.js');
+const version = asset('pages/version.js');
 const icon = '2016/1213/images/tatt61880.png';
 const xLogo = asset('pages/images/social/x.svg');
 const blueskyLogo = asset('pages/images/social/bluesky.svg');
@@ -123,6 +124,7 @@ function page(path, title, content, { image = icon, code = false, current = titl
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="${base}/${icon}">
   <script defer src="${base}/${icons}"></script>
+  <script defer src="${base}/${version}"></script>
   <link rel="stylesheet" href="${base}/${breadcrumbsCss}">${
     path
       ? `
@@ -143,6 +145,7 @@ function page(path, title, content, { image = icon, code = false, current = titl
       ${headerIcon}
       <a class="page-title">Advent Calendar</a>
     </div>
+    <span id="version-info">LOCAL</span>
   </div></header>
   <script>
     const header = document.querySelector('header');

@@ -45,6 +45,8 @@
 
 `main` へのプッシュ時に GitHub Actions で静的 HTML を生成し、内部リンクを確認してから `dist/` の内容を GitHub Pages に公開します。
 
+公開版のヘッダーには、配信用の HTML を生成した日付を日本時間で表示します。日付にマウスを合わせるかタップすると、時刻も確認できます。ローカル版は `LOCAL` と表示します。
+
 手元で確認するには Node.js 24 で次のコマンドを実行します。
 
 ```
@@ -53,7 +55,7 @@ npm run lint:check
 ```
 
 `npm run lint:check` は `pages/` のスクリプトと CSS を検査した後、`npm test` を実行し、生成した HTML を検証します。GitHub Actions では、すべての検査に合格した場合だけ GitHub Pages に公開します。
-`npm test` は `dist/` にページを生成し、記事数、説明文、パンくず、内部リンクを確認します。
+`npm test` は `dist/` にページを生成し、記事数、ヘッダーの日時、説明文、パンくず、内部リンクを確認します。
 スクリプトと CSS の自動修正・整形も行う場合は `npm run lint`、ページの生成だけなら `npm run build` を使います。
 
 `dist/` をローカルの Web サーバーで配信してください。例えば Python 3 があれば `python -m http.server 8000 --directory dist` で [目次](http://localhost:8000/) を開けます。
