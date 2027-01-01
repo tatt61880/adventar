@@ -174,25 +174,27 @@ function page(path, title, content, { image = icon, code = false, current = titl
       document.documentElement.style.scrollPaddingTop = entry.target.offsetHeight + 'px';
     }).observe(header);
   </script>
-  <main>
-    ${breadcrumbs(base, current, parent)}${content}</main>
-  <footer>
-    <h2>このページの作者</h2>
-    <div class="profile">
-      <button type="button" class="profile-icon" aria-label="作者アイコンのイルミネーションを再生" disabled>
-        <img src="${base}/${icon}" width="96" height="96" alt="">
-      </button>
-      <strong>Tatt<wbr>（たっと）</strong>
-      <ul class="profile-links">
-        <li>${account('https://x.com/tatt61880', xLogo, 'X (Twitter)', '@tatt61880')}</li>
-        <li>${account('https://bsky.app/profile/tatt61880.bsky.social', blueskyLogo, 'Bluesky', '@tatt61880.<wbr>bsky.social')}</li>
-        <li>
-          ${account('https://github.com/tatt61880', githubLogo, 'GitHub', 'tatt61880')}
-          ${newTab('https://github.com/tatt61880/adventar', '<span>tatt61880/<wbr>adventar</span>')}
-        </li>
-      </ul>
-    </div>
-  </footer>
+  <div id="contents">
+    <main>
+      ${breadcrumbs(base, current, parent)}${content}</main>
+    <footer>
+      <h2>このページの作者</h2>
+      <div class="profile">
+        <button type="button" class="profile-icon" aria-label="作者アイコンのイルミネーションを再生" disabled>
+          <img src="${base}/${icon}" width="96" height="96" alt="">
+        </button>
+        <strong>Tatt<wbr>（たっと）</strong>
+        <ul class="profile-links">
+          <li>${account('https://x.com/tatt61880', xLogo, 'X (Twitter)', '@tatt61880')}</li>
+          <li>${account('https://bsky.app/profile/tatt61880.bsky.social', blueskyLogo, 'Bluesky', '@tatt61880.<wbr>bsky.social')}</li>
+          <li>
+            ${account('https://github.com/tatt61880', githubLogo, 'GitHub', 'tatt61880')}
+            ${newTab('https://github.com/tatt61880/adventar', '<span>tatt61880/<wbr>adventar</span>')}
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </div>
   <dialog class="icon-show" aria-label="アニメーション">
     <button type="button" aria-label="アニメーションを閉じる"><canvas aria-hidden="true"></canvas></button>
   </dialog>

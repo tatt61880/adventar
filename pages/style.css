@@ -169,6 +169,13 @@ main .calendar-icon:hover {
   transform: translateX(-50%);
 }
 
+#contents {
+  display: flow-root;
+  max-width: 62rem;
+  margin-inline: auto;
+  background-color: #ffffff;
+}
+
 main {
   isolation: isolate;
 }
