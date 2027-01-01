@@ -123,6 +123,7 @@ function page(path, title, content, { image = icon, code = false, current = titl
   <meta property="og:site_name" content="Tatt Advent Calendar">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="${base}/${icon}">
+  <link rel="apple-touch-icon" sizes="192x192" href="${base}/${icon}">
   <script defer src="${base}/${icons}"></script>
   <script defer src="${base}/${version}"></script>
   <link rel="stylesheet" href="${base}/${breadcrumbsCss}">${
