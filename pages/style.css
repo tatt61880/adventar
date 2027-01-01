@@ -4,17 +4,19 @@
 
 html {
   scroll-padding-top: 42px;
+  background-color: #edf4fb;
 }
 
 body {
-  margin: 0;
+  max-width: 62rem;
+  margin: 0 auto;
   font:
     1rem/1.8 system-ui,
     'Yu Gothic',
     sans-serif;
   color: #223652;
   overflow-wrap: anywhere;
-  background-color: #edf4fb;
+  background-color: #ffffff;
 }
 
 a {
@@ -59,24 +61,23 @@ header {
   position: sticky;
   top: 0;
   z-index: 1;
-  padding-top: 1px;
+  padding: 1px 6px 1px 1px;
   background: #c0cbff;
-  border-bottom: 1px solid #9babe7;
 }
 
-header.is-scrolled {
-  border-bottom-color: white;
-}
-
-.bar,
-main,
-footer {
-  width: min(100% - 2rem, 60rem);
-  margin: auto;
+header.is-scrolled::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+  content: '';
+  border-top: 1px solid white;
 }
 
 .bar {
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
   min-height: 40px;
   font-size: 0.9rem;
   line-height: 1.25;
@@ -88,7 +89,7 @@ footer {
 }
 
 .calendar-title {
-  gap: 0.55rem;
+  gap: 6px;
   align-self: stretch;
 }
 
@@ -171,12 +172,10 @@ main .calendar-icon:hover {
 
 #contents {
   display: flow-root;
-  max-width: 62rem;
-  margin-inline: auto;
-  background-color: #ffffff;
 }
 
 main {
+  margin-inline: 10px;
   isolation: isolate;
 }
 
@@ -498,7 +497,7 @@ footer h2 {
   align-items: center;
   min-height: 40px;
   padding: 0 10px;
-  margin: 1.25rem 0 0.8rem;
+  margin: 12px 0 0;
   font-size: 1.125rem;
   line-height: 1.5;
   color: #000055;
@@ -795,16 +794,12 @@ footer h2 {
   display: none;
 }
 
-footer {
-  margin-block: 2rem;
-  border-top: 1px solid #c6d8ed;
-}
-
 .profile {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 0.375em 1em;
   align-items: center;
+  padding: 10px 16px;
 }
 
 .profile-icon {
@@ -974,15 +969,5 @@ figure {
   .jump a {
     padding: 0.42rem 0.1rem;
     font-size: clamp(0.85rem, 4vw, 1rem);
-  }
-
-  .bar,
-  main,
-  footer {
-    width: calc(100% - 1.25rem);
-  }
-
-  footer {
-    padding-inline-start: calc(1em - 0.625rem);
   }
 }
