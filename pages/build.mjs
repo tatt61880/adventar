@@ -33,6 +33,7 @@ function asset(path) {
 const css = asset('pages/style.css');
 const breadcrumbsCss = asset('pages/breadcrumbs.css');
 const breadcrumbsScript = asset('pages/breadcrumbs.js');
+const copy = asset('pages/copy.js');
 const highlight = asset('pages/highlight.js');
 const icons = asset('pages/icons.js');
 const version = asset('pages/version.js');
@@ -85,7 +86,7 @@ function playCalendar(day) {
       </button>`;
 }
 
-function page(path, title, content, { image = icon, code = false, current = title, parent } = {}) {
+function page(path, title, content, { image = icon, language, current = title, parent } = {}) {
   const base = path
     ? path
         .split('/')
@@ -133,7 +134,12 @@ function page(path, title, content, { image = icon, code = false, current = titl
       : ''
   }
   <link rel="stylesheet" href="${base}/${css}">${
-    code
+    language
+      ? `
+  <script defer src="${base}/${copy}"></script>`
+      : ''
+  }${
+    language === 'kuin'
       ? `
   <script defer src="https://tatt61880.github.io/kuin-web/src/ace-loader.js"></script>
   <script defer src="${base}/${highlight}"></script>`
@@ -269,7 +275,7 @@ function listing({ dir, id, theme, label, files, heading, year }) {
       ${body}
     </article>
     ${nav}`,
-      { image, code: Boolean(source), current },
+      { image, language: source ? 'kuin' : undefined, current },
     );
     return `<li value="${day}"><a href="${path}/"><span>${String(day).padStart(2, '0')}</span>${escape(title)}</a></li>`;
   });
@@ -289,7 +295,21 @@ function block(href, label, text, language = '') {
       })
       .join('\n');
   }
-  return `<div class="listing"><a href="${href}" download>${label} ↓</a><pre><code${language && text ? ` class="${language}"` : ''}>${value}</code></pre></div>`;
+  const checked = language === 'javascript' ? ' checked' : '';
+  const wrap = text ? `<label class="wrap-option"><input type="checkbox" aria-label="${label}を折り返す"${checked}>折り返す</label>` : '';
+  const button = text
+    ? `<div class="code-copy" hidden>
+          <button type="button" class="code-copy-button" title="${label}をコピー" aria-live="polite">Copy</button>
+        </div>`
+    : '';
+  return `<div class="listing">
+        <div class="listing-header">
+          <a href="${href}" download>${label} ↓</a>
+          ${wrap}
+        </div>
+        ${button}
+        <pre><code${language && text ? ` class="${language}"` : ''}>${value}</code></pre>
+      </div>`;
 }
 
 // 公開する素材だけをコピーし、PHPや記事の断片は含めない。
@@ -319,6 +339,7 @@ page(
     <h1>${drillTitle}</h1>
     ${block('./isPrimeDrill.js', 'isPrimeDrill.js', read(drill), 'javascript')}`,
   {
+    language: 'javascript',
     current: 'ソースコード',
     parent: { href: '../15/', title: drillTitle },
   },
